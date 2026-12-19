@@ -9,9 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: #070c16;
@@ -26,7 +24,6 @@
     .slot-proposal {
       border: 1.5px dashed rgba(56, 189, 248, 0.85) !important;
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(59, 130, 246, 0.12)) !important;
-      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.14);
     }
     .slot-school {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 95, 70, 0.34));
@@ -35,168 +32,121 @@
     .slot-school-empty {
       background: linear-gradient(135deg, rgba(30, 64, 175, 0.34), rgba(15, 23, 42, 0.85));
       border: 1.5px solid #38bdf8;
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.22);
     }
     .slot-late-entry {
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(127, 29, 29, 0.45));
       border: 1.5px solid rgba(248, 113, 113, 0.85);
-      box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.18);
-    }
-    .subject-card {
-      border-left-width: 4px !important;
-      box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      border-radius: 0.85rem !important;
     }
     .slot-sport {
       background: linear-gradient(135deg, rgba(190, 24, 93, 0.28), rgba(136, 19, 55, 0.42));
       border: 1px solid rgba(251, 113, 133, 0.35);
     }
+    .slot-study {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.28), rgba(146, 64, 14, 0.4));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
     .slot-free {
       background: rgba(30, 41, 59, 0.55);
       border: 1px solid rgba(71, 85, 105, 0.35);
     }
-    .custom-scroll::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.45);
-      border-radius: 9999px;
-    }
+    .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen pb-24">
-  <!-- Header principale -->
   <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-sky-500/20 shrink-0">
-          ⚽
-        </div>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-sky-500/20 shrink-0">⚽</div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" onclick="openMaintenanceModal()" class="text-base sm:text-lg font-bold tracking-tight text-white hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer" title="Account, impostazioni e svuota cache">
+            <button type="button" onclick="openMaintenanceModal()" class="text-base sm:text-lg font-bold tracking-tight text-white hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer">
               <span>MatchDay Study</span>
               <span class="text-xs text-slate-400">⚙️</span>
             </button>
-            <span id="bridgeBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-              Bridge: in attesa
-            </span>
+            <span id="bridgeBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Bridge: in attesa</span>
           </div>
           <div class="flex items-center gap-2 text-xs text-slate-400 flex-wrap">
-            <span id="liveDateText">Venerdì 18 Dicembre</span>
+            <span id="liveDateText">Sabato 19 Dicembre</span>
             <span>•</span>
-            <span id="liveClockText" class="font-semibold text-slate-200">13:49</span>
-            <button type="button" onclick="openWeatherModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 transition cursor-pointer" title="Meteo e località">
-              ☁️ 10°C
-            </button>
+            <span id="liveClockText" class="font-semibold text-slate-200">01:32</span>
+            <button type="button" onclick="openWeatherModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 transition cursor-pointer">☁️ 10°C</button>
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <button id="btnSpaggiari" onclick="openSpaggiariModal()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-          <span>🔄</span>
-          <span>Spaggiari</span>
-        </button>
-        <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Scarica backup dati (.json)">
-          <span>⬇️</span>
-          <span class="hidden sm:inline">Esporta JSON</span>
-        </button>
-        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer" title="Importa backup dati (.json)">
-          <span>⬆️</span>
-          <span class="hidden sm:inline">Importa JSON</span>
-          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="importBackupJson(this)" />
-        </label>
-        <button onclick="openBooksModal()" class="px-3 py-2 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-400/35 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-          <span>📚</span>
-          <span class="hidden sm:inline">Libri &amp; PDF</span>
-        </button>
-        <button onclick="openTaskModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-md shadow-emerald-500/20 flex items-center gap-1">
-          <span>+</span>
-          <span>Compito</span>
-        </button>
+        <button id="btnSpaggiari" onclick="openSpaggiariModal()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">🔄 <span>Spaggiari</span></button>
+        <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">⬇️ <span class="hidden sm:inline">Esporta JSON</span></button>
+        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer">⬆️ <span class="hidden sm:inline">Importa JSON</span><input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="importBackupJson(this)" /></label>
+        <button type="button" onclick="openVeritasModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">♻️ <span class="hidden sm:inline">Veritas</span></button>
+        <button type="button" onclick="openAlarmsModal()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">⏰ <span class="hidden sm:inline">Sveglie</span></button>
+        <button onclick="openBooksModal()" class="px-3 py-2 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-400/35 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">📚 <span class="hidden sm:inline">Libri &amp; PDF</span></button>
+        <button onclick="openTaskModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-md shadow-emerald-500/20 flex items-center gap-1">+ <span>Compito</span></button>
       </div>
     </div>
   </header>
 
-  <!-- Barra legenda e azioni rapide proposte -->
-  <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
-    <div class="glass-panel rounded-2xl p-3 sm:px-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Scuola (LUN-VEN)
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
-          <span class="w-2 h-2 rounded-full bg-rose-400"></span> Calcio
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span> Studio casa
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/40 border-dashed">
-          <span class="w-2 h-2 rounded-full bg-sky-400"></span> Proposta AI
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-          <span class="w-2 h-2 rounded-full bg-slate-400"></span> Libero (SAB libero da scuola)
-        </span>
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 space-y-2">
+    <div id="alertBanner" class="hidden rounded-2xl border border-rose-400/60 bg-rose-950/75 px-4 py-3 text-sm text-rose-100 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="alertIcon" class="text-xl shrink-0">🚨</span>
+        <div class="min-w-0">
+          <div id="alertTitle" class="font-bold text-white">Alert</div>
+          <div id="alertBody" class="text-xs text-rose-100/90"></div>
+        </div>
       </div>
-
-      <div id="proposalActionsBar" class="flex items-center gap-2 flex-wrap">
-        <span id="proposalCounter" class="text-xs text-sky-300 font-medium">0 proposte attive</span>
-        <button onclick="acceptAllProposals()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">
-          Accetta tutte
-        </button>
-        <button onclick="clearAllProposals()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
-          Rifiuta tutte
-        </button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="acknowledgeActiveAlert(true)" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">Conferma</button>
+        <button type="button" onclick="acknowledgeActiveAlert(false)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">Posticipa 10m</button>
       </div>
     </div>
 
-    <!-- Banner notifiche / feedback -->
-    <div id="toastBanner" class="hidden mt-3 rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3">
+    <div class="glass-panel rounded-2xl p-3 sm:px-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Scuola (LUN-VEN)</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30"><span class="w-2 h-2 rounded-full bg-rose-400"></span> Calcio</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Studio casa</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/40 border-dashed"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Proposta AI</span>
+        <span id="veritasPill" onclick="openVeritasModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30 cursor-pointer">♻️ Veritas 20:00 attivo</span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="proposalCounter" class="text-xs text-sky-300 font-medium">0 proposte attive</span>
+        <button onclick="acceptAllProposals()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">Accetta tutte</button>
+        <button onclick="clearAllProposals()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">Rifiuta tutte</button>
+      </div>
+    </div>
+
+    <div id="toastBanner" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3">
       <span id="toastMessage"></span>
       <button onclick="hideToast()" class="text-xs opacity-80 hover:opacity-100">Chiudi</button>
     </div>
   </section>
 
-  <!-- Contenuto principale per scheda -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 space-y-6">
-    <!-- TAB 1: OGGI / AGENDA SETTIMANALE -->
     <section id="tab-oggi" class="space-y-4">
       <div class="glass-panel rounded-2xl overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-white">Agenda Settimanale (07:00 – 22:00)</h2>
-            <p class="text-xs text-slate-400">Clicca su un blocco per dettagli, ISBN/PDF o per accettare/spostare una proposta pomeridiana.</p>
+            <p class="text-xs text-slate-400">Clicca su una materia per vedere docente, argomento lezione e verifiche/compiti del giorno.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
             <div class="inline-flex items-center rounded-xl bg-slate-900 border border-slate-700 overflow-hidden">
-              <button onclick="shiftWeek(-1)" class="px-2.5 py-1.5 hover:bg-slate-800 text-slate-200 font-semibold transition" title="Settimana precedente">← Prec</button>
+              <button onclick="shiftWeek(-1)" class="px-2.5 py-1.5 hover:bg-slate-800 text-slate-200 font-semibold transition">← Prec</button>
               <button onclick="goToCurrentWeek()" class="px-2.5 py-1.5 hover:bg-slate-800 text-sky-300 font-semibold border-x border-slate-700 transition">Oggi</button>
-              <button onclick="shiftWeek(1)" class="px-2.5 py-1.5 hover:bg-slate-800 text-slate-200 font-semibold transition" title="Settimana successiva">Succ →</button>
+              <button onclick="shiftWeek(1)" class="px-2.5 py-1.5 hover:bg-slate-800 text-slate-200 font-semibold transition">Succ →</button>
             </div>
             <span id="weekRangeLabel" class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 font-medium">14 – 20 Dic 2026</span>
-            <button onclick="resetScheduleToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-medium transition">
-              Ripristina routine
-            </button>
+            <button onclick="resetScheduleToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-medium transition">Ripristina routine</button>
           </div>
         </div>
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full min-w-[780px] table-fixed border-collapse text-xs">
-            <thead>
-              <tr id="scheduleHeaderRow" class="border-b border-slate-800 text-slate-300 bg-slate-900/70"></tr>
-            </thead>
+            <thead><tr id="scheduleHeaderRow" class="border-b border-slate-800 text-slate-300 bg-slate-900/70"></tr></thead>
             <tbody id="scheduleBody" class="divide-y divide-slate-800/60"></tbody>
           </table>
         </div>
-      </div>
-
-      <div class="glass-panel rounded-2xl p-4 space-y-3">
-        <div>
-          <h3 class="text-sm font-bold text-white">Proposte Pomeridiane (16:00 – 20:00)</h3>
-          <p class="text-xs text-slate-400">Dopo rientro (14:00), pranzo e riordino (15:00), rispettando allenamenti e partite.</p>
-        </div>
-        <div id="proposalsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
       <div class="glass-panel rounded-2xl p-4 space-y-3">
@@ -206,9 +156,16 @@
         </div>
         <div id="overviewBuckets" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
+
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold text-white">Proposte Pomeridiane (16:00 – 20:00)</h3>
+          <p class="text-xs text-slate-400">Dopo rientro (14:00), pranzo e riordino (15:00), con controllo alert se non inizi.</p>
+        </div>
+        <div id="proposalsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
     </section>
 
-    <!-- TAB 2: COMPITI -->
     <section id="tab-compiti" class="hidden space-y-4">
       <div class="glass-panel rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -236,249 +193,170 @@
             </select>
           </div>
         </div>
-        <div id="tasksList" class="space-y-5"></div>
+        <div id="tasksList" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- TAB 3: TUTOR AI -->
     <section id="tab-tutor" class="hidden space-y-4">
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div>
-          <h2 class="text-base font-bold text-white">Tutor AI — Piano Studio &amp; MatchDay</h2>
-          <p class="text-xs text-slate-400">Chiedi come distribuire i compiti tra allenamenti, partite e libri ISBN collegati.</p>
-        </div>
-        <div id="tutorChat" class="space-y-2.5 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
-        <div class="flex gap-2">
-          <input id="tutorInput" type="text" placeholder="Es. Come preparo Fisica e Matematica prima di domenica?" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
-          <button onclick="sendTutorMessage()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-bold transition">
-            Invia
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: ROUTINE -->
-    <section id="tab-routine" class="hidden space-y-4">
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-white">Routine Calcio &amp; Regole Scolastiche</h2>
-            <p class="text-xs text-slate-400">Il sabato è sempre escluso dai blocchi Scuola; le proposte pomeridiane rispettano allenamenti e partite.</p>
+            <h2 class="text-base font-bold text-white">Tutor AI — Quiz, Valutazione &amp; Approfondimenti</h2>
+            <p class="text-xs text-slate-400">Domande sull'argomento, valutazione e link mirati (recupero base o eccellenza).</p>
           </div>
-          <button onclick="openBooksModal()" class="px-3.5 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-white text-xs font-bold transition">
-            Gestisci Libri &amp; PDF
-          </button>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="tutorSubjectSelect" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
+              <option>Matematica</option><option>Fisica</option><option>Storia</option><option>Inglese</option><option>Scienze</option><option>Italiano</option><option>Filosofia</option>
+            </select>
+            <input id="tutorTopicInput" type="text" placeholder="Argomento (es. Platone)" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white w-44" />
+            <button type="button" onclick="startTutorQuiz()" class="px-3 py-1.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold transition">Avvia Quiz</button>
+          </div>
+        </div>
+        <div id="tutorQuizCard" class="hidden rounded-2xl border border-violet-400/35 bg-slate-950/75 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="tutorQuizMeta" class="text-[11px] font-mono uppercase text-violet-300"></span>
+            <span id="tutorScoreBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700">Score: 0/0</span>
+          </div>
+          <p id="tutorQuestionText" class="text-sm font-semibold text-white"></p>
+          <textarea id="tutorAnswerInput" rows="2" placeholder="Scrivi qui la tua risposta..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-2">
+              <button type="button" onclick="evaluateTutorAnswer()" class="px-3.5 py-1.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold">Valuta risposta</button>
+              <button type="button" onclick="nextTutorQuestion()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700">Prossima →</button>
+            </div>
+            <div id="tutorStudyLinks" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="tutorEvalBox" class="hidden rounded-xl border p-3 text-xs space-y-1"></div>
+        </div>
+        <div id="tutorChat" class="space-y-2.5 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+        <div class="flex gap-2">
+          <input id="tutorInput" type="text" placeholder="Chiedi un piano studio..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+          <button onclick="sendTutorMessage()" class="px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 text-sm font-bold">Invia</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-routine" class="hidden space-y-4">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="text-base font-bold text-white">Routine Calcio, Veritas &amp; Libri</h2></div>
+          <div class="flex gap-2">
+            <button onclick="openVeritasModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Calendario Veritas</button>
+            <button onclick="openAlarmsModal()" class="px-3.5 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold">Sveglie</button>
+            <button onclick="openBooksModal()" class="px-3.5 py-2 rounded-xl bg-violet-500 text-white text-xs font-bold">Libri &amp; PDF</button>
+          </div>
         </div>
         <div id="subjectsBookGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
   </main>
 
-  <!-- Barra inferiore di navigazione -->
   <nav class="fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-800">
     <div class="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5 text-xs font-semibold">
-      <button data-tab="oggi" onclick="switchTab('oggi')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-sky-300 bg-sky-500/15">
-        <span>📅</span>
-        <span>Oggi</span>
-      </button>
-      <button data-tab="compiti" onclick="switchTab('compiti')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-white">
-        <span>📝</span>
-        <span>Compiti</span>
-      </button>
-      <button data-tab="tutor" onclick="switchTab('tutor')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-white">
-        <span>🤖</span>
-        <span>Tutor AI</span>
-      </button>
-      <button data-tab="routine" onclick="switchTab('routine')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-white">
-        <span>🌙</span>
-        <span>Routine</span>
-      </button>
+      <button data-tab="oggi" onclick="switchTab('oggi')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-sky-300 bg-sky-500/15"><span>📅</span><span>Oggi</span></button>
+      <button data-tab="compiti" onclick="switchTab('compiti')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-white"><span>📝</span><span>Compiti</span></button>
+      <button data-tab="tutor" onclick="switchTab('tutor')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-white"><span>🤖</span><span>Tutor AI</span></button>
+      <button data-tab="routine" onclick="switchTab('routine')" class="nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-white"><span>🌙</span><span>Routine</span></button>
     </div>
   </nav>
 
-  <!-- MODALE 1: SPAGGIARI SYNC -->
-  <div id="modalSpaggiari" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Sincronizza ClasseViva (Spaggiari)</h3>
-        <button onclick="closeModal('modalSpaggiari')" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Endpoint ponte locale</label>
-          <input id="bridgeUrlInput" type="text" value="http://localhost:5050" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Codice / Email ClasseViva</label>
-          <input id="cvUidInput" type="text" placeholder="Es. S12023754F" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Password (non salvata)</label>
-          <div class="relative flex items-center">
-            <input id="cvPassInput" type="password" placeholder="••••••••" autocomplete="current-password" class="w-full pr-11 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-sky-400" />
-            <button type="button" id="toggleCvPassBtn" onclick="toggleCvPasswordVisibility()" class="absolute right-2 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-              <span id="toggleCvPassIcon">🙈</span>
-            </button>
-          </div>
-        </div>
-        <div id="cvDiagBox" class="hidden rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-[11px] font-mono text-slate-300"></div>
-      </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeModal('modalSpaggiari')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Annulla</button>
-        <button onclick="checkBridgeHealth()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold">Test Ponte</button>
-        <button onclick="syncSpaggiariAndPropose()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
-          Scarica &amp; Proponi Pomeriggio
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 2: NUOVO COMPITO -->
-  <div id="modalTask" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Nuovo Compito / Verifica</h3>
-        <button onclick="closeModal('modalTask')" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Materia</label>
-          <select id="taskSubject" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
-            <option>Matematica</option>
-            <option>Fisica</option>
-            <option>Storia</option>
-            <option>Inglese</option>
-            <option>Scienze</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Argomento / Consegna</label>
-          <input id="taskTopic" type="text" placeholder="Es. Derivate e studio di funzione, es. 12-20" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Giorno preferito</label>
-            <select id="taskDay" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
-              <option value="0">LUN</option>
-              <option value="1">MAR</option>
-              <option value="2">MER</option>
-              <option value="3">GIO</option>
-              <option value="4" selected>VEN</option>
-              <option value="5">SAB</option>
-              <option value="6">DOM</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Tipo</label>
-            <select id="taskType" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
-              <option value="Compito">Compito</option>
-              <option value="Verifica">Verifica / Int.</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Codice ISBN / Libro (opzionale)</label>
-          <input id="taskIsbn" type="text" placeholder="Es. 978-88-08-12345-6" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeModal('modalTask')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Annulla</button>
-        <button onclick="saveNewTaskAndPropose()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">
-          Salva &amp; Proponi Fascia
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 3: LIBRI & PDF -->
-  <div id="modalBooks" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <h3 class="text-base font-bold text-white">Libri Scolastici, ISBN &amp; PDF Locale</h3>
-          <p class="text-xs text-slate-400">Salva i codici ISBN in localStorage e collega un PDF locale.</p>
-        </div>
-        <button onclick="closeModal('modalBooks')" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <div id="booksEditorList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span id="pdfViewerTitle" class="text-xs font-semibold text-violet-200">Nessun PDF locale selezionato</span>
-          <button onclick="closePdfViewer()" class="text-xs text-slate-400 hover:text-white">Chiudi anteprima</button>
-        </div>
-        <iframe id="pdfViewerFrame" class="w-full h-72 rounded-xl bg-slate-900 border border-slate-800 hidden" title="Anteprima PDF locale"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 4: DETTAGLIO SLOT -->
+  <!-- MODALI -->
   <div id="modalSlot" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="slotModalTitle" class="text-base font-bold text-white">Dettaglio fascia</h3>
-        <button onclick="closeModal('modalSlot')" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
+      <div class="flex items-center justify-between"><h3 id="slotModalTitle" class="text-base font-bold text-white"></h3><button onclick="closeModal('modalSlot')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
       <div id="slotModalBody" class="text-xs text-slate-300 space-y-2"></div>
       <div id="slotModalActions" class="flex flex-wrap justify-end gap-2 pt-2"></div>
     </div>
   </div>
 
-  <!-- MODALE 5: ACCOUNT, BACKUP & CACHE -->
-  <div id="modalMaintenance" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modalVeritas" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div><h3 class="text-base font-bold text-white">♻️ Calendario Veritas &amp; Bidoni</h3><p class="text-xs text-slate-400">Alert automatico alle 20:00 per portare fuori i bidoni.</p></div>
+        <button onclick="closeModal('modalVeritas')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div class="flex items-center justify-between text-xs bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+        <label class="flex items-center gap-2 font-semibold text-white cursor-pointer"><input id="veritasEnabledInput" type="checkbox" onchange="updateVeritasSettings()" class="accent-amber-400" /> Attiva alert serale bidoni</label>
+        <div class="flex items-center gap-2">
+          <input id="veritasTimeInput" type="time" onchange="updateVeritasSettings()" class="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono" />
+          <button type="button" onclick="triggerVeritasAlertNow()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/40 font-semibold">Test ora</button>
+        </div>
+      </div>
+      <div id="veritasDaysEditor" class="space-y-2 text-xs"></div>
+      <div class="flex justify-end"><button onclick="closeModal('modalVeritas')" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button></div>
+    </div>
+  </div>
+
+  <div id="modalAlarms" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Account &amp; Impostazioni</p>
-          <h3 class="text-base font-bold text-white">MatchDay Study</h3>
-        </div>
-        <button onclick="closeModal('modalMaintenance')" class="text-slate-400 hover:text-white text-lg">✕</button>
+        <h3 class="text-base font-bold text-white">⏰ Sveglie</h3>
+        <button onclick="closeModal('modalAlarms')" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
-      <div class="space-y-3 text-xs text-slate-300">
-        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-2">
-          <div class="font-bold text-white">Backup &amp; Trasferimento JSON</div>
-          <p id="accountSummaryText" class="text-slate-400">UID salvato: nessuno • Endpoint: http://localhost:5050</p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold transition">
-              ⬇️ Esporta JSON
-            </button>
-            <label class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-semibold transition cursor-pointer">
-              ⬆️ Importa JSON
-              <input type="file" accept="application/json,.json" class="hidden" onchange="importBackupJson(this)" />
-            </label>
-          </div>
-        </div>
-        <div class="rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 space-y-2">
-          <div class="font-bold text-rose-200">Svuota cache del dispositivo</div>
-          <div id="cacheConfirmBox" class="hidden rounded-xl border border-rose-400/60 bg-rose-950/80 p-3 space-y-2">
-            <p class="text-rose-100 font-semibold">Confermi di voler cancellare tutti i dati locali?</p>
-            <div class="flex gap-2">
-              <button type="button" onclick="hardResetLocalCache(); closeModal('modalMaintenance');" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-extrabold transition">
-                Sì, svuota tutto
-              </button>
-              <button type="button" onclick="toggleCacheConfirm(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
-                Annulla
-              </button>
-            </div>
-          </div>
-          <button id="btnOpenCacheConfirm" type="button" onclick="toggleCacheConfirm(true)" class="px-3.5 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 text-rose-100 border border-rose-400/50 font-bold transition">
-            Svuota cache
-          </button>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <input id="alarmTimeInput" type="time" value="07:00" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono" />
+        <input id="alarmTitleInput" type="text" placeholder="Titolo sveglia..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+      </div>
+      <button type="button" onclick="addAlarm()" class="w-full py-2 rounded-xl bg-rose-500 text-white text-xs font-bold">+ Aggiungi sveglia</button>
+      <div id="alarmsList" class="space-y-2 max-h-60 overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <div id="modalSpaggiari" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-bold text-white">Sincronizza ClasseViva (Spaggiari)</h3><button onclick="closeModal('modalSpaggiari')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+      <div class="space-y-3 text-sm">
+        <input id="bridgeUrlInput" type="text" value="http://localhost:5050" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        <input id="cvUidInput" type="text" placeholder="Codice / Email ClasseViva" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        <input id="cvPassInput" type="password" placeholder="Password (non salvata)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        <div id="cvDiagBox" class="hidden rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-[11px] font-mono text-slate-300"></div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="checkBridgeHealth()" class="px-3 py-2 rounded-xl bg-slate-800 text-sky-300 text-xs font-semibold">Test Ponte</button>
+        <button onclick="syncSpaggiariAndPropose()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Scarica &amp; Proponi</button>
       </div>
     </div>
   </div>
 
-  <!-- MODALE 6: METEO -->
+  <div id="modalTask" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-bold text-white">Nuovo Compito</h3><button onclick="closeModal('modalTask')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+      <div class="space-y-3 text-sm">
+        <select id="taskSubject" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"><option>Matematica</option><option>Fisica</option><option>Storia</option><option>Inglese</option><option>Scienze</option><option>Italiano</option></select>
+        <input id="taskTopic" type="text" placeholder="Argomento / Consegna" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="taskDay" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"><option value="0">LUN</option><option value="1">MAR</option><option value="2">MER</option><option value="3">GIO</option><option value="4" selected>VEN</option><option value="5">SAB</option><option value="6">DOM</option></select>
+          <select id="taskType" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"><option value="Compito">Compito</option><option value="Verifica">Verifica / Int.</option></select>
+        </div>
+        <input id="taskIsbn" type="text" placeholder="ISBN (opzionale)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+      </div>
+      <div class="flex justify-end gap-2"><button onclick="closeModal('modalTask')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Annulla</button><button onclick="saveNewTaskAndPropose()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">Salva</button></div>
+    </div>
+  </div>
+
+  <div id="modalBooks" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="text-base font-bold text-white">Libri &amp; ISBN</h3><button onclick="closeModal('modalBooks')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+      <div id="booksEditorList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <div id="modalMaintenance" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="text-base font-bold text-white">Account &amp; Cache</h3><button onclick="closeModal('modalMaintenance')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+      <p id="accountSummaryText" class="text-xs text-slate-400"></p>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs font-semibold">⬇️ Esporta JSON</button>
+        <label class="px-3 py-2 rounded-xl bg-sky-500/20 text-sky-200 border border-sky-400/40 text-xs font-semibold cursor-pointer">⬆️ Importa JSON<input type="file" accept="application/json,.json" class="hidden" onchange="importBackupJson(this)" /></label>
+        <button onclick="hardResetLocalCache()" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 text-xs font-semibold">Svuota cache</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modalWeather" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel rounded-2xl w-full max-w-sm p-5 space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 class="text-sm font-bold text-white">☁️ Meteo &amp; Allenamenti</h3>
-        <button onclick="closeModal('modalWeather')" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <p class="text-xs text-slate-300">Cazzago di Pianiga (VE) • 10°C • Consigliato strato termico per allenamenti.</p>
-      <div class="flex justify-end pt-1">
-        <button onclick="closeModal('modalWeather')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>
-      </div>
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><h3 class="text-sm font-bold text-white">☁️ Meteo</h3><button onclick="closeModal('modalWeather')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+      <p class="text-xs text-slate-300">Cazzago di Pianiga (VE) • 10°C</p>
     </div>
   </div>
 
@@ -486,46 +364,34 @@
     const DAYS = ["LUN", "MAR", "MER", "GIO", "VEN", "SAB", "DOM"];
     const HOURS = Array.from({ length: 16 }, (_, i) => i + 7);
     const STORAGE_KEY = "matchday_study_state_v1";
+    const ANCHOR_TODAY = new Date(2026, 11, 18);
 
     const DEFAULT_BOOKS = {
-      Matematica: { title: "Matematica.azzurro Vol. 4", isbn: "978-88-08-49912-4", folderRef: "OneDrive/Libri/Matematica", pdfName: "", pdfDataUrl: "" },
-      Fisica: { title: "Le traiettorie della Fisica", isbn: "978-88-08-82014-0", folderRef: "OneDrive/Libri/Fisica", pdfName: "", pdfDataUrl: "" },
-      Storia: { title: "Noi e la Storia Vol. 3", isbn: "978-88-24-77501-2", folderRef: "OneDrive/Libri/Storia", pdfName: "", pdfDataUrl: "" },
-      Inglese: { title: "Performer Heritage B2", isbn: "978-88-83-39610-3", folderRef: "OneDrive/Libri/Inglese", pdfName: "", pdfDataUrl: "" },
-      Scienze: { title: "Chimica & Biologia Plus", isbn: "978-88-08-64120-7", folderRef: "OneDrive/Libri/Scienze", pdfName: "", pdfDataUrl: "" }
+      Matematica: { title: "Matematica.azzurro Vol. 4", isbn: "978-88-08-49912-4" },
+      Fisica: { title: "Le traiettorie della Fisica", isbn: "978-88-08-82014-0" },
+      Storia: { title: "Noi e la Storia Vol. 3", isbn: "978-88-24-77501-2" },
+      Inglese: { title: "Performer Heritage B2", isbn: "978-88-83-39610-3" },
+      Scienze: { title: "Chimica & Biologia Plus", isbn: "978-88-08-64120-7" }
     };
 
-    const DEFAULT_TASKS = [
-      { id: "t1", subject: "Matematica", title: "Matematica", topic: "Derivate e tangenti, es. 14-22", type: "Compito", section: "homework", day: 4, date: "2026-12-18", minutes: 90, done: false, isbn: "978-88-08-49912-4", source: "ClasseViva" },
-      { id: "t2", subject: "Fisica", title: "Fisica (Verifica/Int.)", topic: "Elettromagnetismo e leggi di Faraday", type: "Verifica", section: "tests", day: 4, date: "2026-12-18", minutes: 120, done: false, isbn: "978-88-08-82014-0", source: "ClasseViva" }
-    ];
+    const DEFAULT_VERITAS = {
+      enabled: true,
+      alertTime: "20:00",
+      schedule: { 0: "Umido + Secco", 1: "Carta e cartone", 2: "Plastica e lattine", 3: "Vetro", 4: "Umido", 5: "Riposo", 6: "Umido + Secco" }
+    };
 
-    const DEFAULT_LESSONS = [
-      { date: "2026-12-18", hour: 8, subject: "Matematica", teacher: "Prof. Rossi", topic: "Derivate fondamentali" },
-      { date: "2026-12-18", hour: 9, subject: "Fisica", teacher: "Prof. Bianchi", topic: "Legge di Faraday-Neumann" }
-    ];
-
-    const DEFAULT_HOLIDAY_RANGES = [
-      { start: "2026-12-23", end: "2027-01-06", label: "Vacanze di Natale" }
-    ];
-
-    const ANCHOR_TODAY = new Date(2026, 11, 18);
     let weekOffset = 0;
-
-    function getWeekMonday(offset = weekOffset) {
-      const base = new Date(ANCHOR_TODAY.getFullYear(), ANCHOR_TODAY.getMonth(), ANCHOR_TODAY.getDate());
-      const diffToMon = (base.getDay() + 6) % 7;
-      base.setDate(base.getDate() - diffToMon + offset * 7);
-      return base;
-    }
+    let activeAlert = null;
+    const firedToday = new Set();
 
     function formatIsoDate(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function getHolidayForDate(iso) {
-      const list = Array.isArray(state?.holidays) ? state.holidays : DEFAULT_HOLIDAY_RANGES;
-      return list.find((r) => r && r.start && r.end && iso >= r.start && iso <= r.end) || null;
+    function getWeekMonday(offset = weekOffset) {
+      const base = new Date(ANCHOR_TODAY.getFullYear(), ANCHOR_TODAY.getMonth(), ANCHOR_TODAY.getDate());
+      base.setDate(base.getDate() - ((base.getDay() + 6) % 7) + offset * 7);
+      return base;
     }
 
     function buildDefaultGrid() {
@@ -533,503 +399,588 @@
       for (let d = 0; d < 7; d++) {
         grid[d] = {};
         for (const h of HOURS) {
-          if (d >= 0 && d <= 4 && h >= 8 && h <= 13) {
-            grid[d][h] = { kind: "school", label: "Scuola", subject: "Scuola" };
-          } else if ((d === 1 || d === 4) && h >= 17 && h <= 20) {
-            grid[d][h] = { kind: "sport", label: h === 17 ? "Cambio" : h === 20 ? "Doccia" : "Allenamento", subject: "Calcio" };
-          } else if (d === 6 && h >= 9 && h <= 11) {
-            grid[d][h] = { kind: "sport", label: "Partita", subject: "Calcio" };
-          } else {
-            grid[d][h] = { kind: "free", label: "Libero", subject: "" };
-          }
+          if (d >= 0 && d <= 4 && h >= 8 && h <= 13) grid[d][h] = { kind: "school", label: "Scuola", subject: "Scuola" };
+          else if ((d === 1 || d === 4) && h >= 17 && h <= 20) grid[d][h] = { kind: "sport", label: h === 17 ? "Cambio" : h === 20 ? "Doccia" : "Allenamento", subject: "Calcio" };
+          else if (d === 6 && h >= 9 && h <= 11) grid[d][h] = { kind: "sport", label: "Partita", subject: "Calcio" };
+          else grid[d][h] = { kind: "free", label: "Libero", subject: "" };
         }
       }
-      return sanitizeSaturdaySchool(grid);
+      for (const h of HOURS) if (grid[5][h]?.kind === "school") grid[5][h] = { kind: "free", label: "Libero", subject: "" };
+      return grid;
     }
 
-    function sanitizeSaturdaySchool(grid) {
-      if (!grid || typeof grid !== "object") return buildDefaultGrid();
-      if (grid[5]) {
-        for (const h of HOURS) {
-          if (grid[5][h]?.kind === "school") grid[5][h] = { kind: "free", label: "Libero", subject: "" };
-        }
-      }
-      return grid;
+    function classifyTaskSection(t) {
+      if (t.section && ["homework", "tests", "notes", "lessons"].includes(t.section)) return t.section;
+      const hay = `${t.type || ""} ${t.title || ""} ${t.topic || ""}`.toLowerCase();
+      if (hay.includes("verifica") || hay.includes("interrog")) return "tests";
+      if (hay.includes("circolare") || hay.includes("avviso") || hay.includes("entrat") || hay.includes("entrano")) return "notes";
+      return "homework";
+    }
+
+    function normalizeSchoolHour(rawHour) {
+      const h = Number(rawHour);
+      if (h >= 1 && h <= 6) return h + 7;
+      return HOURS.includes(h) ? h : 8;
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           return {
-            grid: sanitizeSaturdaySchool(parsed.grid || buildDefaultGrid()),
-            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [...DEFAULT_TASKS],
-            lessons: Array.isArray(parsed.lessons) ? parsed.lessons : [...DEFAULT_LESSONS],
-            books: { ...DEFAULT_BOOKS, ...(parsed.books || {}) },
-            holidays: Array.isArray(parsed.holidays) ? parsed.holidays : [...DEFAULT_HOLIDAY_RANGES],
-            proposals: Array.isArray(parsed.proposals) ? parsed.proposals : [],
-            tutorMessages: Array.isArray(parsed.tutorMessages) ? parsed.tutorMessages : [{ role: "ai", text: "Pronto. Usa Esporta/Importa JSON per spostare i dati." }]
+            grid: p.grid || buildDefaultGrid(),
+            tasks: Array.isArray(p.tasks) ? p.tasks : [],
+            lessons: Array.isArray(p.lessons) ? p.lessons : [],
+            books: { ...DEFAULT_BOOKS, ...(p.books || {}) },
+            proposals: Array.isArray(p.proposals) ? p.proposals : [],
+            alarms: Array.isArray(p.alarms) ? p.alarms : [{ id: "al1", time: "20:00", title: "Portare fuori bidoni Veritas", enabled: true }],
+            veritas: { ...DEFAULT_VERITAS, ...(p.veritas || {}), schedule: { ...DEFAULT_VERITAS.schedule, ...(p.veritas?.schedule || {}) } },
+            tutorMessages: Array.isArray(p.tutorMessages) ? p.tutorMessages : [{ role: "ai", text: "Pronto per quiz e approfondimenti!" }]
           };
         }
       } catch (e) {}
       return {
         grid: buildDefaultGrid(),
-        tasks: [...DEFAULT_TASKS],
-        lessons: [...DEFAULT_LESSONS],
+        tasks: [],
+        lessons: [],
         books: { ...DEFAULT_BOOKS },
-        holidays: [...DEFAULT_HOLIDAY_RANGES],
         proposals: [],
-        tutorMessages: [{ role: "ai", text: "Benvenuto su MatchDay Study!" }]
+        alarms: [{ id: "al1", time: "20:00", title: "Portare fuori bidoni Veritas", enabled: true }],
+        veritas: { ...DEFAULT_VERITAS, schedule: { ...DEFAULT_VERITAS.schedule } },
+        tutorMessages: [{ role: "ai", text: "Pronto per quiz e approfondimenti!" }]
       };
     }
 
     let state = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Unable to save state:", e);
-      }
-    }
-
-    function exportBackupJson() {
-      try {
-        saveState();
-        const payload = {
-          app: "MatchDay Study",
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          cv_uid: localStorage.getItem("cv_uid") || "",
-          cv_bridge_url: localStorage.getItem("cv_bridge_url") || "http://localhost:5050",
-          state
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        const stamp = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `matchday-backup-${stamp}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast("Backup JSON esportato.", "success");
-      } catch (e) {
-        showToast("Errore durante l'esportazione JSON.", "error");
-      }
-    }
-
-    function importBackupJson(input) {
-      const file = input?.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || "{}"));
-          const candidate = parsed && typeof parsed === "object" && parsed.state && typeof parsed.state === "object"
-            ? parsed.state
-            : parsed;
-          if (!candidate || typeof candidate !== "object") throw new Error("Struttura JSON non valida");
-          if (parsed.cv_uid) localStorage.setItem("cv_uid", String(parsed.cv_uid));
-          if (parsed.cv_bridge_url) localStorage.setItem("cv_bridge_url", String(parsed.cv_bridge_url));
-          state = {
-            ...state,
-            ...candidate,
-            grid: sanitizeSaturdaySchool(candidate.grid || state.grid || buildDefaultGrid()),
-            books: { ...DEFAULT_BOOKS, ...(state.books || {}), ...(candidate.books || {}) }
-          };
-          applyLessonsToSchedule(state.lessons);
-          saveState();
-          renderAll();
-          showToast(`Backup "${file.name}" importato.`, "success");
-        } catch (e) {
-          showToast("File JSON non valido o corrotto.", "error");
-        } finally {
-          input.value = "";
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function escapeHTML(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function classifyTaskSection(task) {
-      if (task.section && ["homework", "tests", "notes", "lessons"].includes(task.section)) return task.section;
-      const hay = `${task.type || ""} ${task.title || ""} ${task.topic || ""}`.toLowerCase();
-      if (hay.includes("verifica") || hay.includes("interrog")) return "tests";
-      if (hay.includes("circolare") || hay.includes("avviso") || hay.includes("entrat")) return "notes";
-      return "homework";
-    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function escapeHTML(str = "") { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
     function applyLessonsToSchedule(lessons) {
-      sanitizeSaturdaySchool(state.grid);
-      if (!Array.isArray(lessons)) return;
-      lessons.forEach((ls) => {
-        const dt = ls.date ? new Date(`${String(ls.date).slice(0, 10)}T12:00:00`) : null;
+      const monday = getWeekMonday(weekOffset);
+      const weekDates = new Set(DAYS.map((_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return formatIsoDate(d); }));
+      for (let d = 0; d < 5; d++) for (let h = 8; h <= 13; h++) if (state.grid?.[d]?.[h]?.kind !== "sport") state.grid[d][h] = { kind: "school_empty", label: "Scuola", subject: "" };
+
+      const byExact = new Map();
+      const byDayHour = new Map();
+      (lessons || []).forEach((ls) => {
+        const iso = String(ls.date || ls.evtDate || "").slice(0, 10);
+        const h = normalizeSchoolHour(ls.hour ?? ls.evtHPos);
+        const dt = iso ? new Date(`${iso}T12:00:00`) : null;
         const d = dt && !Number.isNaN(dt.getTime()) ? (dt.getDay() + 6) % 7 : Number(ls.day);
-        const h = Number(ls.hour);
-        if (d >= 0 && d <= 4 && HOURS.includes(h) && state.grid[d]?.[h]?.kind !== "sport") {
-          state.grid[d][h] = { kind: "school", label: ls.subject || "Scuola", subject: ls.subject || "Scuola", topic: ls.topic || "" };
+        if (d >= 0 && d < 5 && HOURS.includes(h)) {
+          const item = { date: iso, hour: h, subject: ls.subject || ls.subjectDesc || "Scuola", teacher: ls.teacher || ls.authorName || "", topic: ls.topic || ls.lessonArg || "" };
+          if (weekDates.has(iso)) byExact.set(`${iso}_${h}`, item);
+          else if (!byDayHour.has(`${d}_${h}`)) byDayHour.set(`${d}_${h}`, item);
+        }
+      });
+
+      for (let d = 0; d < 5; d++) {
+        const dt = new Date(monday); dt.setDate(monday.getDate() + d);
+        const iso = formatIsoDate(dt);
+        for (let h = 8; h <= 13; h++) {
+          if (state.grid[d][h]?.kind === "sport") continue;
+          const ls = byExact.get(`${iso}_${h}`) || byDayHour.get(`${d}_${h}`);
+          if (ls) state.grid[d][h] = { kind: "school", label: ls.subject, subject: ls.subject, teacher: ls.teacher, topic: ls.topic };
+        }
+      }
+
+      (state.tasks || []).filter((t) => classifyTaskSection(t) === "notes").forEach((n) => {
+        const iso = String(n.date || "").slice(0, 10);
+        if (!weekDates.has(iso)) return;
+        const m = `${n.title || ""} ${n.topic || ""}`.toLowerCase().match(/entrat[ai]\s+alle\s+(\d{1,2})|entrano\s+alle\s+(\d{1,2})|entra\s+alle\s+(\d{1,2})/);
+        if (m) {
+          const entryHour = Number(m[1] || m[2] || m[3]);
+          const d = (new Date(`${iso}T12:00:00`).getDay() + 6) % 7;
+          if (d !== 5 && entryHour > 8) for (let h = 8; h < entryHour && h <= 13; h++) state.grid[d][h] = { kind: "late_entry", label: `Entrata ${entryHour}:00`, subject: "Nota", topic: n.topic || "" };
         }
       });
     }
 
     function generateAfternoonProposals(tasks) {
       const occupied = new Set(state.proposals.filter((p) => p.status === "pending").map((p) => `${p.day}_${p.hour}`));
-      (tasks || []).forEach((task, idx) => {
-        const d = Number.isInteger(task.day) ? task.day : idx % 5;
+      (tasks || []).forEach((t, idx) => {
+        const d = Number.isInteger(t.day) ? t.day : idx % 5;
         for (const h of [16, 17, 18, 19]) {
           const key = `${d}_${h}`;
           const cell = state.grid?.[d]?.[h];
-          if (cell?.kind !== "school" && cell?.kind !== "sport" && !occupied.has(key)) {
+          if (cell?.kind !== "school" && cell?.kind !== "late_entry" && cell?.kind !== "sport" && !occupied.has(key)) {
             occupied.add(key);
-            state.proposals.push({
-              id: `prop_${task.id}_${d}_${h}`,
-              taskId: task.id,
-              day: d,
-              hour: h,
-              subject: task.subject || "Studio",
-              topic: task.topic || "Ripasso",
-              hoursNeeded: 1,
-              status: "pending"
-            });
+            state.proposals.push({ id: `prop_${t.id}_${d}_${h}`, taskId: t.id, day: d, hour: h, subject: t.subject || "Studio", topic: t.topic || "Ripasso", status: "pending" });
             break;
           }
         }
       });
     }
 
-    function acceptProposal(id) {
-      const p = state.proposals.find((x) => x.id === id);
-      if (!p) return;
-      p.status = "accepted";
-      if (state.grid[p.day]?.[p.hour]?.kind !== "sport") {
-        state.grid[p.day][p.hour] = { kind: "study", label: p.subject, subject: p.subject, topic: p.topic };
+    function renderProposalsList() {
+      const wrap = document.getElementById("proposalsList");
+      const counter = document.getElementById("proposalCounter");
+      const pending = (state.proposals || []).filter((p) => p.status === "pending");
+      if (counter) {
+        counter.textContent = `${pending.length} ${pending.length === 1 ? "proposta attiva" : "proposte attive"}`;
       }
-      saveState();
-      renderAll();
-      showToast(`Proposta ${p.subject} accettata.`, "success");
-    }
-
-    function acceptAllProposals() {
-      state.proposals.filter((p) => p.status === "pending").forEach((p) => acceptProposal(p.id));
-    }
-
-    function clearAllProposals() {
-      state.proposals = state.proposals.filter((p) => p.status !== "pending");
-      saveState();
-      renderAll();
-    }
-
-    function resetScheduleToDefault() {
-      state.grid = buildDefaultGrid();
-      applyLessonsToSchedule(state.lessons);
-      saveState();
-      renderAll();
-      showToast("Routine ripristinata.", "info");
-    }
-
-    function hardResetLocalCache() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = loadState();
-      renderAll();
-      showToast("Cache locale svuotata.", "success");
-    }
-
-    function hideToast() {
-      document.getElementById("toastBanner")?.classList.add("hidden");
-    }
-
-    function showToast(message, type = "info") {
-      const banner = document.getElementById("toastBanner");
-      const msgEl = document.getElementById("toastMessage");
-      if (!banner || !msgEl) return;
-      const styles = {
-        success: "bg-emerald-500/15 border-emerald-400/40 text-emerald-200",
-        error: "bg-rose-500/15 border-rose-400/40 text-rose-200",
-        warn: "bg-amber-500/15 border-amber-400/40 text-amber-200",
-        info: "bg-sky-500/15 border-sky-400/40 text-sky-200"
-      };
-      banner.className = `mt-3 rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
-      msgEl.textContent = message;
-      banner.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(hideToast, 4500);
-    }
-
-    function shiftWeek(d) { weekOffset += d; renderAll(); }
-    function goToCurrentWeek() { weekOffset = 0; renderAll(); }
-
-    function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
-    function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
-    function openTaskModal() { openModal("modalTask"); }
-    function openSpaggiariModal() { openModal("modalSpaggiari"); }
-    function openWeatherModal() { openModal("modalWeather"); }
-    function openBooksModal() { renderBooksModal(); openModal("modalBooks"); }
-    function openMaintenanceModal() {
-      const el = document.getElementById("accountSummaryText");
-      if (el) el.textContent = `UID: ${localStorage.getItem("cv_uid") || "nessuno"} • Endpoint: ${localStorage.getItem("cv_bridge_url") || "http://localhost:5050"}`;
-      openModal("modalMaintenance");
-    }
-
-    function toggleCacheConfirm(show) {
-      document.getElementById("cacheConfirmBox")?.classList.toggle("hidden", !show);
-      document.getElementById("btnOpenCacheConfirm")?.classList.toggle("hidden", show);
-    }
-
-    function toggleCvPasswordVisibility() {
-      const input = document.getElementById("cvPassInput");
-      const icon = document.getElementById("toggleCvPassIcon");
-      if (!input || !icon) return;
-      const show = input.type === "password";
-      input.type = show ? "text" : "password";
-      icon.textContent = show ? "👁️" : "🙈";
-    }
-
-    async function checkBridgeHealth() {
-      const baseUrl = (document.getElementById("bridgeUrlInput").value || "http://localhost:5050").replace(/\/+$/, "");
-      const diag = document.getElementById("cvDiagBox");
-      diag.classList.remove("hidden");
-      diag.textContent = `Verifica ${baseUrl}/health ...`;
-      try {
-        const res = await fetch(`${baseUrl}/health`, { cache: "no-store" });
-        diag.textContent = `OK (${res.status})`;
-      } catch (e) {
-        diag.textContent = `ERRORE: ${e.message}`;
+      if (!wrap) return;
+      if (!pending.length) {
+        wrap.innerHTML = `<div class="col-span-full text-xs text-slate-400">Nessuna proposta pomeridiana in sospeso.</div>`;
+        return;
       }
+      wrap.innerHTML = pending.map((p) => `
+        <div class="rounded-2xl border border-dashed border-sky-400/50 bg-sky-500/10 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-white">${escapeHTML(p.subject || "Studio")}</span>
+            <span class="text-[11px] font-mono text-sky-300">${DAYS[p.day] || ""} ${String(p.hour).padStart(2, "0")}:00</span>
+          </div>
+          <p class="text-xs text-slate-200 line-clamp-2">${escapeHTML(p.topic || "Ripasso pomeridiano")}</p>
+          <div class="flex items-center justify-end gap-1.5 pt-1">
+            <button type="button" onclick="rejectOrShiftProposal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 text-[11px] font-semibold">Sposta</button>
+            <button type="button" onclick="acceptProposal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 text-[11px] font-bold">Accetta</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    async function syncSpaggiariAndPropose() {
-      const baseUrl = (document.getElementById("bridgeUrlInput").value || "http://localhost:5050").replace(/\/+$/, "");
-      const uid = document.getElementById("cvUidInput").value.trim();
-      const password = document.getElementById("cvPassInput").value;
-      if (!uid || !password) return showToast("Inserisci UID e password.", "warn");
-      localStorage.setItem("cv_uid", uid);
-      localStorage.setItem("cv_bridge_url", baseUrl);
-      try {
-        const res = await fetch(`${baseUrl}/sync`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ uid, password, days_ahead: 14 })
-        });
-        const data = await res.json();
-        if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
-        state.tasks = Array.isArray(data.tasks) ? data.tasks : state.tasks;
-        state.lessons = Array.isArray(data.lessons) ? data.lessons : state.lessons;
-        state.proposals = [];
-        state.grid = buildDefaultGrid();
-        applyLessonsToSchedule(state.lessons);
-        generateAfternoonProposals(state.tasks.filter((t) => classifyTaskSection(t) !== "notes"));
-        saveState();
-        renderAll();
-        closeModal("modalSpaggiari");
-        showToast("Sincronizzazione completata.", "success");
-      } catch (e) {
-        showToast(`Errore sync: ${e.message}`, "error");
+    function rejectOrShiftProposal(proposalId) {
+      const prop = state.proposals.find((p) => p.id === proposalId);
+      if (!prop) return;
+      const occupied = new Set(state.proposals.filter((p) => p.status === "pending").map((p) => `${p.day}_${p.hour}`));
+      for (let offset = 0; offset < 7; offset++) {
+        const d = (prop.day + offset) % 7;
+        for (const h of [16, 17, 18, 19]) {
+          if (d === prop.day && h === prop.hour) continue;
+          const cell = state.grid?.[d]?.[h];
+          const key = `${d}_${h}`;
+          if (cell?.kind !== "sport" && cell?.kind !== "school" && cell?.kind !== "late_entry" && !occupied.has(key)) {
+            prop.day = d;
+            prop.hour = h;
+            saveState();
+            renderAll();
+            showToast(`Proposta spostata a ${DAYS[d]} ${String(h).padStart(2, "0")}:00.`, "info");
+            return;
+          }
+        }
       }
-    }
-
-    function saveNewTaskAndPropose() {
-      const subject = document.getElementById("taskSubject").value;
-      const topic = document.getElementById("taskTopic").value.trim() || "Studio";
-      const day = Number(document.getElementById("taskDay").value);
-      const type = document.getElementById("taskType").value;
-      const isbn = document.getElementById("taskIsbn").value.trim();
-      const task = {
-        id: `task_${Date.now()}`,
-        subject,
-        title: type === "Verifica" ? `${subject} (Verifica/Int.)` : subject,
-        topic,
-        type,
-        section: type === "Verifica" ? "tests" : "homework",
-        day,
-        minutes: 60,
-        done: false,
-        isbn
-      };
-      state.tasks.unshift(task);
-      generateAfternoonProposals([task]);
+      prop.status = "rejected";
       saveState();
-      closeModal("modalTask");
       renderAll();
-      showToast("Compito aggiunto.", "success");
+      showToast("Proposta rimossa.", "warn");
     }
 
     function renderSchedule() {
       const monday = getWeekMonday(weekOffset);
-      const sunday = new Date(monday);
-      sunday.setDate(monday.getDate() + 6);
+      const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
       document.getElementById("weekRangeLabel").textContent = `${monday.getDate()} – ${sunday.getDate()} ${monday.toLocaleDateString("it-IT", { month: "short", year: "numeric" })}`;
-
-      document.getElementById("scheduleHeaderRow").innerHTML =
-        `<th class="p-2.5 text-left w-20 font-semibold">Ora</th>` +
-        DAYS.map((label, idx) => {
-          const dDate = new Date(monday);
-          dDate.setDate(monday.getDate() + idx);
-          return `<th class="p-2.5 text-center font-semibold">${label} <span class="block text-[11px] text-slate-400">${dDate.getDate()}</span></th>`;
-        }).join("");
+      document.getElementById("scheduleHeaderRow").innerHTML = `<th class="p-2.5 text-left w-20 font-semibold">Ora</th>` + DAYS.map((lbl, i) => {
+        const dt = new Date(monday); dt.setDate(monday.getDate() + i);
+        return `<th class="p-2.5 text-center font-semibold">${lbl} <span class="block text-[11px] text-slate-400">${dt.getDate()}${i === 5 ? " • No Scuola" : i === 6 ? " • Match" : ""}</span></th>`;
+      }).join("");
 
       const pendingMap = new Map(state.proposals.filter((p) => p.status === "pending").map((p) => [`${p.day}_${p.hour}`, p]));
       document.getElementById("scheduleBody").innerHTML = HOURS.map((h) => {
         const cells = DAYS.map((_, d) => {
+          const dt = new Date(monday); dt.setDate(monday.getDate() + d);
+          const iso = formatIsoDate(dt);
           const prop = pendingMap.get(`${d}_${h}`);
-          const base = state.grid?.[d]?.[h] || { kind: "free", label: "Libero" };
+          const cell = state.grid?.[d]?.[h] || { kind: "free", label: "Libero" };
           let cls = "slot-free text-slate-300";
-          let label = base.label;
+          let label = cell.label;
           if (prop) { cls = "slot-proposal text-sky-100"; label = `AI: ${prop.subject}`; }
-          else if (base.kind === "sport") cls = "slot-sport text-rose-100 font-semibold";
-          else if (base.kind === "school") cls = "slot-school text-emerald-50 font-semibold";
-          else if (base.kind === "study") cls = "subject-card border-l-amber-400 bg-amber-500/20 text-amber-100 font-semibold";
-          return `<td class="p-1"><button onclick="openSlotModal(${d},${h})" class="w-full h-11 rounded-xl px-1.5 text-[11px] truncate ${cls}">${escapeHTML(label)}</button></td>`;
+          else if (cell.kind === "sport") cls = "slot-sport text-rose-100 font-semibold";
+          else if (cell.kind === "late_entry") cls = "slot-late-entry text-red-100 font-semibold";
+          else if (cell.kind === "school") cls = "slot-school text-emerald-50 font-semibold";
+          else if (cell.kind === "school_empty") cls = "slot-school-empty text-sky-100 font-semibold";
+          else if (cell.kind === "study") cls = "slot-study text-amber-100 font-semibold";
+          return `<td class="p-1"><button onclick="openSlotModal(${d},${h},'${iso}')" class="w-full h-11 rounded-xl px-1.5 text-[11px] truncate ${cls}">${escapeHTML(label)}</button></td>`;
         }).join("");
         return `<tr><td class="p-2 text-slate-400 font-mono text-[11px]">${String(h).padStart(2, "0")}:00</td>${cells}</tr>`;
       }).join("");
     }
 
-    function openSlotModal(d, h) {
-      const base = state.grid?.[d]?.[h] || { label: "Libero" };
+    function openSlotModal(d, h, iso) {
+      const cell = state.grid?.[d]?.[h] || { label: "Libero" };
       const prop = state.proposals.find((p) => p.status === "pending" && p.day === d && p.hour === h);
-      document.getElementById("slotModalTitle").textContent = `${DAYS[d]} • ${String(h).padStart(2, "0")}:00`;
-      document.getElementById("slotModalBody").innerHTML = prop
-        ? `<p><strong>Proposta:</strong> ${escapeHTML(prop.subject)}</p><p><strong>Argomento:</strong> ${escapeHTML(prop.topic)}</p>`
-        : `<p><strong>Stato:</strong> ${escapeHTML(base.label)}</p>`;
-      document.getElementById("slotModalActions").innerHTML = prop
-        ? `<button onclick="acceptProposal('${prop.id}'); closeModal('modalSlot');" class="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Accetta</button>`
-        : `<button onclick="closeModal('modalSlot')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>`;
+      const dayTasks = (state.tasks || []).filter((t) => String(t.date || "").slice(0, 10) === iso && classifyTaskSection(t) !== "notes");
+      document.getElementById("slotModalTitle").textContent = `${DAYS[d]} ${iso} • ${String(h).padStart(2, "0")}:00`;
+      if (prop) {
+        document.getElementById("slotModalBody").innerHTML = `<p><strong class="text-sky-300">Proposta studio:</strong> ${escapeHTML(prop.subject)}</p><p><strong>Argomento:</strong> ${escapeHTML(prop.topic)}</p>`;
+        document.getElementById("slotModalActions").innerHTML = `<button onclick="acceptProposal('${prop.id}'); closeModal('modalSlot');" class="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Accetta</button>`;
+      } else {
+        const tasksHtml = dayTasks.length
+          ? `<div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5"><p class="font-bold text-rose-300">Verifiche / Compiti del giorno:</p>${dayTasks.map((t) => `<div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2"><div class="font-semibold text-white">${escapeHTML(t.title || t.subject)}</div><div class="text-[11px] text-slate-300">${escapeHTML(t.topic || "")}</div></div>`).join("")}</div>`
+          : "";
+        document.getElementById("slotModalBody").innerHTML = `
+          <p><strong>Stato:</strong> ${escapeHTML(cell.subject || cell.label)}</p>
+          ${cell.teacher ? `<p><strong>Docente:</strong> ${escapeHTML(cell.teacher)}</p>` : ""}
+          <p><strong>Argomento lezione:</strong> ${cell.topic ? escapeHTML(cell.topic) : '<span class="text-slate-400">Nessun argomento registrato per questa ora</span>'}</p>
+          ${tasksHtml}
+        `;
+        document.getElementById("slotModalActions").innerHTML = `<button onclick="closeModal('modalSlot')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>`;
+      }
       openModal("modalSlot");
     }
 
-    function renderProposalsList() {
-      const pending = state.proposals.filter((p) => p.status === "pending");
-      document.getElementById("proposalCounter").textContent = `${pending.length} proposte attive`;
-      document.getElementById("proposalsList").innerHTML = pending.length
-        ? pending.map((p) => `
-          <div class="rounded-2xl border border-dashed border-sky-400/50 bg-sky-500/10 p-3.5 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-bold text-white">${escapeHTML(p.subject)}</div>
-              <div class="text-xs text-sky-200">${DAYS[p.day]} ${String(p.hour).padStart(2, "0")}:00 • ${escapeHTML(p.topic)}</div>
-            </div>
-            <button onclick="acceptProposal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-sky-400 text-slate-950 text-xs font-bold">Accetta</button>
-          </div>
-        `).join("")
-        : `<div class="col-span-full text-xs text-slate-400">Nessuna proposta in sospeso.</div>`;
+    function fmtShort(item) {
+      const iso = String(item?.date || "").slice(0, 10);
+      const rawHour = item?.hour ?? item?.evtHPos;
+      const hourStr = (rawHour !== undefined && rawHour !== null && rawHour !== "")
+        ? ` ${String(normalizeSchoolHour(rawHour)).padStart(2, "0")}:00`
+        : "";
+      if (!iso) return `${DAYS[item?.day] || ""}${hourStr}`.trim();
+      const dt = new Date(`${iso}T12:00:00`);
+      if (Number.isNaN(dt.getTime())) return `${iso}${hourStr}`;
+      return `${DAYS[(dt.getDay() + 6) % 7]} ${dt.toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${hourStr}`;
+    }
+
+    function openDetailPopup(bucketKey, bucketLabel, item) {
+      const when = fmtShort(item) || "Orario non indicato";
+      const subj = item?.subject || item?.title || "Scuola";
+      const teacher = item?.teacher ? `<p><strong>Docente:</strong> ${escapeHTML(item.teacher)}</p>` : "";
+      const topic = item?.topic || item?.title || "Nessun dettaglio";
+      const sectionMap = {
+        homework: "Compito",
+        tests: "Verifica / Interrogazione",
+        notes: "Comunicazione",
+        lessons: "Argomento / Lezione"
+      };
+      const catLabel = sectionMap[bucketKey] || bucketLabel || "Elemento";
+
+      document.getElementById("slotModalTitle").textContent = `${catLabel} • ${when}`;
+      document.getElementById("slotModalBody").innerHTML = `
+        <p><strong>Materia / Titolo:</strong> ${escapeHTML(subj)}</p>
+        ${teacher}
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-100 whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto custom-scroll">${escapeHTML(topic)}</div>
+      `;
+      document.getElementById("slotModalActions").innerHTML = `
+        <button type="button" onclick="copyDetailText(${JSON.stringify(String(topic))})" class="px-3 py-2 rounded-xl bg-sky-500/20 text-sky-200 border border-sky-400/35 text-xs font-semibold">Copia testo</button>
+        <button type="button" onclick="closeModal('modalSlot')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>
+      `;
+      openModal("modalSlot");
+    }
+
+    function copyDetailText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text || "";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Testo copiato negli appunti.", "success");
+      } catch (e) {
+        showToast("Impossibile copiare il testo.", "warn");
+      }
     }
 
     function renderOverviewBuckets() {
-      const counts = [
-        ["Compiti", state.tasks.filter((t) => classifyTaskSection(t) === "homework").length],
-        ["Verifiche", state.tasks.filter((t) => classifyTaskSection(t) === "tests").length],
-        ["Lezioni", (state.lessons || []).length],
-        ["Proposte", state.proposals.filter((p) => p.status === "pending").length]
+      const buckets = [
+        { key: "homework", title: "Compiti", badge: "bg-sky-500/15 text-sky-300 border-sky-400/30", items: state.tasks.filter((t) => classifyTaskSection(t) === "homework") },
+        { key: "tests", title: "Verifiche / Interrogazioni", badge: "bg-rose-500/15 text-rose-300 border-rose-400/30", items: state.tasks.filter((t) => classifyTaskSection(t) === "tests") },
+        { key: "notes", title: "Comunicazioni", badge: "bg-amber-500/15 text-amber-200 border-amber-400/30", items: state.tasks.filter((t) => classifyTaskSection(t) === "notes") },
+        { key: "lessons", title: "Argomenti / Lezioni", badge: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30", items: state.lessons || [] }
       ];
-      document.getElementById("overviewBuckets").innerHTML = counts.map(([k, v]) => `
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
-          <div class="text-xs text-slate-400">${k}</div>
-          <div class="text-lg font-extrabold text-white">${v}</div>
+      window.__overviewBucketsCache = buckets;
+      document.getElementById("overviewBuckets").innerHTML = buckets.map((b, bIdx) => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3 space-y-2">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-white">${b.title}</span><span class="text-[11px] px-2 py-0.5 rounded-full border ${b.badge}">${b.items.length}</span></div>
+          <div class="space-y-1.5 max-h-44 overflow-y-auto custom-scroll pr-1">
+            ${b.items.length ? b.items.map((it, iIdx) => `
+              <button type="button" data-bucket="${bIdx}" data-item="${iIdx}" onclick="openBucketCardModal(this)" class="w-full text-left text-xs rounded-xl bg-slate-950/70 hover:bg-slate-900 border border-slate-800/80 hover:border-sky-400/40 px-2.5 py-2 transition cursor-pointer">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-semibold text-slate-100 truncate">${escapeHTML(it.subject || it.title || "Scuola")}</span>
+                  <span class="text-[10px] font-mono text-amber-300 shrink-0">${escapeHTML(fmtShort(it) || "—")}</span>
+                </div>
+                <div class="text-[11px] text-slate-300 line-clamp-2 mt-0.5">${escapeHTML(it.topic || it.title || "")}</div>
+              </button>
+            `).join("") : `<div class="text-[11px] text-slate-500">Nessun elemento</div>`}
+          </div>
         </div>
       `).join("");
+    }
+
+    function openBucketCardModal(btn) {
+      const bIdx = Number(btn?.dataset?.bucket);
+      const iIdx = Number(btn?.dataset?.item);
+      const bucket = window.__overviewBucketsCache?.[bIdx];
+      const item = bucket?.items?.[iIdx];
+      if (!bucket || !item) return;
+      openDetailPopup(bucket.key, bucket.title, item);
+    }
+
+    function toggleTaskDone(taskId) {
+      const t = state.tasks.find((item) => item.id === taskId);
+      if (!t) return;
+      t.done = !t.done;
+      saveState();
+      renderTasks();
+      renderOverviewBuckets();
     }
 
     function renderTasks() {
       const sec = document.getElementById("filterSection")?.value || "ALL";
       const subj = document.getElementById("filterSubject")?.value || "ALL";
       const items = state.tasks.filter((t) => (sec === "ALL" || classifyTaskSection(t) === sec) && (subj === "ALL" || t.subject === subj));
+      window.__tasksListCache = items;
       document.getElementById("tasksList").innerHTML = items.length
-        ? items.map((t) => `
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-bold text-white">${escapeHTML(t.title || t.subject)}</div>
-              <div class="text-xs text-slate-300">${escapeHTML(t.topic || "")}</div>
+        ? items.map((t, idx) => `
+          <div class="rounded-2xl border border-slate-800 hover:border-sky-400/40 bg-slate-900/70 p-3.5 flex items-center justify-between gap-3 transition">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTaskDone('${t.id}')" class="mt-1 accent-emerald-400" />
+              <button type="button" onclick="openDetailPopup('${classifyTaskSection(t)}', 'Elemento', window.__tasksListCache[${idx}])" class="text-left min-w-0 cursor-pointer">
+                <div class="text-sm font-bold text-white truncate ${t.done ? "line-through opacity-60" : ""}">${escapeHTML(t.title || t.subject)}</div>
+                <div class="text-xs text-slate-300 line-clamp-2 mt-0.5">${escapeHTML(t.topic || "")}</div>
+              </button>
             </div>
-            <span class="text-xs font-mono text-violet-300">${escapeHTML(t.isbn || state.books[t.subject]?.isbn || "—")}</span>
+            <span class="text-[11px] font-mono text-amber-300 shrink-0">${escapeHTML(fmtShort(t))}</span>
           </div>
         `).join("")
-        : `<div class="text-xs text-slate-400">Nessun compito.</div>`;
+        : `<div class="text-xs text-slate-400">Nessun elemento.</div>`;
     }
 
     function renderBooksModal() {
-      document.getElementById("booksEditorList").innerHTML = Object.entries(state.books).map(([subject, book]) => `
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-3.5 space-y-2">
-          <div class="text-sm font-bold text-white">${escapeHTML(subject)}</div>
-          <input type="text" value="${escapeHTML(book.title || "")}" onchange="state.books['${subject}'].title=this.value; saveState();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-          <input type="text" value="${escapeHTML(book.isbn || "")}" onchange="state.books['${subject}'].isbn=this.value; saveState();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-mono" />
-        </div>
-      `).join("");
-    }
-
-    function closePdfViewer() {
-      const frame = document.getElementById("pdfViewerFrame");
-      frame.src = "";
-      frame.classList.add("hidden");
+      document.getElementById("booksEditorList").innerHTML = Object.entries(state.books).map(([subj, b]) => `<div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-3.5 space-y-2"><div class="text-sm font-bold text-white">${escapeHTML(subj)}</div><input type="text" value="${escapeHTML(b.title || "")}" onchange="state.books['${subj}'].title=this.value; saveState();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" /><input type="text" value="${escapeHTML(b.isbn || "")}" onchange="state.books['${subj}'].isbn=this.value; saveState();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-mono" /></div>`).join("");
     }
 
     function renderSubjectsBookGrid() {
-      document.getElementById("subjectsBookGrid").innerHTML = Object.entries(state.books).map(([subject, book]) => `
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 space-y-1">
-          <div class="text-sm font-bold text-white">${escapeHTML(subject)}</div>
-          <div class="text-xs text-slate-300">${escapeHTML(book.title || "")}</div>
-          <div class="text-[11px] font-mono text-violet-300">${escapeHTML(book.isbn || "—")}</div>
-        </div>
-      `).join("");
+      document.getElementById("subjectsBookGrid").innerHTML = Object.entries(state.books).map(([subj, b]) => `<div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4"><div class="text-sm font-bold text-white">${escapeHTML(subj)}</div><div class="text-xs text-slate-300">${escapeHTML(b.title || "")}</div><div class="text-[11px] font-mono text-violet-300">${escapeHTML(b.isbn || "—")}</div></div>`).join("");
     }
 
     function renderTutorChat() {
-      document.getElementById("tutorChat").innerHTML = (state.tutorMessages || []).map((m) => `
-        <div class="rounded-2xl px-3.5 py-2.5 text-xs ${m.role === "user" ? "bg-sky-500/20 text-sky-100 ml-8" : "bg-slate-900 text-slate-200 mr-8 border border-slate-800"}">${escapeHTML(m.text)}</div>
-      `).join("");
+      document.getElementById("tutorChat").innerHTML = (state.tutorMessages || []).map((m) => `<div class="rounded-2xl px-3.5 py-2.5 text-xs space-y-2 ${m.role === "user" ? "bg-sky-500/20 text-sky-100 ml-8" : "bg-slate-900 text-slate-200 mr-8 border border-slate-800"}"><div>${escapeHTML(m.text)}</div>${Array.isArray(m.links) && m.links.length ? `<div class="flex flex-wrap gap-1.5">${m.links.map((lk) => `<a href="${escapeHTML(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-semibold text-sky-300">${escapeHTML(lk.label)} ↗</a>`).join("")}</div>` : ""}</div>`).join("");
+    }
+
+    let tutorQuiz = { subject: "Matematica", topic: "", index: 0, score: 0, answered: 0, questions: [] };
+    function buildStudyLinks(subj, topic, mode = "balanced") {
+      const q = `${subj} ${topic || subj}`.trim();
+      const links = mode === "remedial"
+        ? [{ label: "Recupero YouTube", url: `https://www.youtube.com/results?search_query=${encodeURIComponent(q + " spiegazione semplice")}` }, { label: "Wikipedia", url: `https://it.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(topic || subj)}` }]
+        : mode === "excellence"
+          ? [{ label: "Sfide & Avanzato", url: `https://www.google.com/search?q=${encodeURIComponent(q + " esercizi avanzati")}` }, { label: "Approfondimento", url: `https://www.youtube.com/results?search_query=${encodeURIComponent(q + " approfondimento")}` }]
+          : [{ label: "Ricerca", url: `https://www.google.com/search?q=${encodeURIComponent(q)}` }];
+      const isbn = (state.books?.[subj]?.isbn || "").replace(/[^0-9X]/gi, "");
+      if (isbn) links.push({ label: "ISBN", url: `https://openlibrary.org/isbn/${isbn}` });
+      return links;
+    }
+
+    function startTutorQuiz() {
+      const subj = document.getElementById("tutorSubjectSelect").value;
+      const topic = document.getElementById("tutorTopicInput").value.trim() || (state.lessons || []).find((l) => (l.subject || "").toLowerCase().includes(subj.toLowerCase()))?.topic || subj;
+      tutorQuiz = {
+        subject: subj, topic, index: 0, score: 0, answered: 0,
+        questions: [
+          { prompt: `Spiega il concetto principale di "${topic}" (${subj}).`, kw: ["defin", "concett", "regola", "perché", "signific"] },
+          { prompt: `Qual è un errore tipico su "${topic}" e come lo eviti?`, kw: ["errore", "segno", "attenz", "controll", "caso"] },
+          { prompt: `Fai un esempio concreto legato a "${topic}".`, kw: ["esempio", "quindi", "passagg", "risultat", "="] }
+        ]
+      };
+      document.getElementById("tutorQuizCard").classList.remove("hidden");
+      document.getElementById("tutorEvalBox").classList.add("hidden");
+      document.getElementById("tutorAnswerInput").value = "";
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const q = tutorQuiz.questions[tutorQuiz.index];
+      document.getElementById("tutorQuizMeta").textContent = `${tutorQuiz.subject} • ${tutorQuiz.topic} (${tutorQuiz.index + 1}/${tutorQuiz.questions.length})`;
+      document.getElementById("tutorScoreBadge").textContent = `Score: ${tutorQuiz.score}/${tutorQuiz.answered}`;
+      document.getElementById("tutorQuestionText").textContent = q.prompt;
+      document.getElementById("tutorStudyLinks").innerHTML = buildStudyLinks(tutorQuiz.subject, tutorQuiz.topic, "balanced").map((lk) => `<a href="${escapeHTML(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-[11px] font-semibold text-sky-200">${escapeHTML(lk.label)} ↗</a>`).join("");
+    }
+
+    function evaluateTutorAnswer() {
+      const q = tutorQuiz.questions[tutorQuiz.index];
+      const ans = (document.getElementById("tutorAnswerInput").value || "").trim();
+      if (ans.length < 6) return showToast("Scrivi una risposta prima di valutare.", "warn");
+      const hits = q.kw.filter((k) => ans.toLowerCase().includes(k)).length;
+      const rating = Math.min(10, Math.max(2, hits * 2 + (ans.length > 40 ? 1 : 0) + 2));
+      tutorQuiz.answered++;
+      if (rating >= 6) tutorQuiz.score++;
+      const mode = rating < 6 ? "remedial" : rating >= 8 ? "excellence" : "balanced";
+      const links = buildStudyLinks(tutorQuiz.subject, tutorQuiz.topic, mode);
+      document.getElementById("tutorStudyLinks").innerHTML = links.map((lk) => `<a href="${escapeHTML(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-[11px] font-semibold text-sky-200">${escapeHTML(lk.label)} ↗</a>`).join("");
+      const box = document.getElementById("tutorEvalBox");
+      box.classList.remove("hidden");
+      box.className = `rounded-xl border p-3 text-xs ${rating < 6 ? "border-rose-400/50 bg-rose-950/60 text-rose-100" : rating >= 8 ? "border-emerald-400/50 bg-emerald-950/60 text-emerald-100" : "border-amber-400/50 bg-amber-950/60 text-amber-100"}`;
+      box.textContent = `Valutazione: ${rating}/10 — ${rating < 6 ? "Recupero consigliato." : rating >= 8 ? "Ottimo, puoi passare ai link per eccellere." : "Base discreta."}`;
+      document.getElementById("tutorScoreBadge").textContent = `Score: ${tutorQuiz.score}/${tutorQuiz.answered}`;
+      state.tutorMessages.push({ role: "ai", text: `Quiz ${tutorQuiz.topic}: ${rating}/10`, links });
+      saveState(); renderTutorChat();
+    }
+
+    function nextTutorQuestion() {
+      if (tutorQuiz.index + 1 < tutorQuiz.questions.length) { tutorQuiz.index++; document.getElementById("tutorAnswerInput").value = ""; document.getElementById("tutorEvalBox").classList.add("hidden"); renderQuizQ(); }
+      else showToast(`Quiz finito: ${tutorQuiz.score}/${tutorQuiz.answered}`, "info");
     }
 
     function sendTutorMessage() {
-      const input = document.getElementById("tutorInput");
-      const text = input?.value?.trim();
-      if (!text) return;
-      state.tutorMessages.push({ role: "user", text });
-      state.tutorMessages.push({ role: "ai", text: "Sabato resta libero da scuola. Usa Esporta/Importa JSON per trasferire i dati tra dispositivi." });
-      input.value = "";
+      const i = document.getElementById("tutorInput"); const t = i.value.trim(); if (!t) return;
+      state.tutorMessages.push({ role: "user", text: t }, { role: "ai", text: "Avvia il quiz in alto per valutazione e link mirati.", links: buildStudyLinks(document.getElementById("tutorSubjectSelect").value, t, "balanced") });
+      i.value = ""; saveState(); renderTutorChat();
+    }
+
+    function raiseAlert(kind, title, body, payload = {}) {
+      activeAlert = { kind, title, body, ...payload };
+      document.getElementById("alertIcon").textContent = kind === "veritas" ? "♻️" : kind === "alarm" ? "⏰" : "📚";
+      document.getElementById("alertTitle").textContent = title;
+      document.getElementById("alertBody").textContent = body;
+      document.getElementById("alertBanner").classList.remove("hidden");
+    }
+
+    function acknowledgeActiveAlert(ok) {
+      if (activeAlert?.kind === "study" && ok && activeAlert.proposalId) acceptProposal(activeAlert.proposalId);
+      activeAlert = null;
+      document.getElementById("alertBanner").classList.add("hidden");
+    }
+
+    function checkAlertsNow() {
+      const now = new Date();
+      const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const dayKey = `${formatIsoDate(now)}_${hm}`;
+      const dayIdx = (now.getDay() + 6) % 7;
+      if (state.veritas?.enabled && hm === state.veritas.alertTime && !firedToday.has(`v_${dayKey}`)) {
+        firedToday.add(`v_${dayKey}`);
+        raiseAlert("veritas", "♻️ Veritas — Porta fuori i bidoni!", `Scendi l'immondizia: ${state.veritas.schedule?.[dayIdx] || "Bidoni"}.`);
+      }
+      (state.alarms || []).forEach((al) => {
+        if (al.enabled && al.time === hm && !firedToday.has(`a_${al.id}_${dayKey}`)) {
+          firedToday.add(`a_${al.id}_${dayKey}`);
+          raiseAlert("alarm", `⏰ ${al.title}`, `Orario: ${al.time}`);
+        }
+      });
+    }
+
+    function openVeritasModal() {
+      document.getElementById("veritasEnabledInput").checked = Boolean(state.veritas.enabled);
+      document.getElementById("veritasTimeInput").value = state.veritas.alertTime || "20:00";
+      document.getElementById("veritasDaysEditor").innerHTML = DAYS.map((d, i) => `<div class="flex items-center gap-2 bg-slate-900/70 p-2 rounded-xl border border-slate-800"><span class="w-12 font-bold text-amber-300">${d}</span><input type="text" value="${escapeHTML(state.veritas.schedule?.[i] || "")}" onchange="state.veritas.schedule[${i}]=this.value; saveState();" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white" /></div>`).join("");
+      openModal("modalVeritas");
+    }
+    function updateVeritasSettings() { state.veritas.enabled = document.getElementById("veritasEnabledInput").checked; state.veritas.alertTime = document.getElementById("veritasTimeInput").value || "20:00"; document.getElementById("veritasPill").textContent = state.veritas.enabled ? `♻️ Veritas ${state.veritas.alertTime} attivo` : "♻️ Veritas disattivato"; saveState(); }
+    function triggerVeritasAlertNow() { const d = (new Date().getDay() + 6) % 7; closeModal("modalVeritas"); raiseAlert("veritas", "♻️ Veritas — Porta fuori i bidoni!", `Bidoni: ${state.veritas.schedule?.[d] || "Raccolta"}.`); }
+
+    function openAlarmsModal() { renderAlarmsList(); openModal("modalAlarms"); }
+    function addAlarm() { const time = document.getElementById("alarmTimeInput").value; const title = document.getElementById("alarmTitleInput").value.trim() || "Sveglia"; if (!time) return; state.alarms.unshift({ id: `al_${Date.now()}`, time, title, enabled: true }); document.getElementById("alarmTitleInput").value = ""; saveState(); renderAlarmsList(); }
+    function toggleAlarm(id) { const a = state.alarms.find((x) => x.id === id); if (a) { a.enabled = !a.enabled; saveState(); renderAlarmsList(); } }
+    function deleteAlarm(id) { state.alarms = state.alarms.filter((x) => x.id !== id); saveState(); renderAlarmsList(); }
+    function renderAlarmsList() { document.getElementById("alarmsList").innerHTML = state.alarms.map((a) => `<div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 text-xs"><div class="flex items-center gap-2"><input type="checkbox" ${a.enabled ? "checked" : ""} onchange="toggleAlarm('${a.id}')" class="accent-rose-400" /><span class="font-mono font-bold text-rose-300">${escapeHTML(a.time)}</span><span class="text-white">${escapeHTML(a.title)}</span></div><button onclick="deleteAlarm('${a.id}')" class="text-slate-400 hover:text-rose-300">✕</button></div>`).join(""); }
+
+    function exportBackupJson() {
       saveState();
-      renderTutorChat();
+      const blob = new Blob([JSON.stringify({ app: "MatchDay Study", exportedAt: new Date().toISOString(), cv_uid: localStorage.getItem("cv_uid") || "", state }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `matchday-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast("Backup JSON esportato.", "success");
     }
 
+    function importBackupJson(input) {
+      const file = input?.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const cand = parsed?.state && typeof parsed.state === "object" ? parsed.state : parsed;
+          state = { ...state, ...cand, books: { ...DEFAULT_BOOKS, ...(cand.books || {}) }, veritas: { ...DEFAULT_VERITAS, ...(cand.veritas || {}) } };
+          applyLessonsToSchedule(state.lessons);
+          saveState(); renderAll();
+          showToast(`Backup "${file.name}" importato.`, "success");
+        } catch (e) { showToast("JSON non valido.", "error"); }
+        finally { input.value = ""; }
+      };
+      reader.readAsText(file);
+    }
+
+    async function checkBridgeHealth() {
+      const base = (document.getElementById("bridgeUrlInput").value || "http://localhost:5050").replace(/\/+$/, "");
+      const diag = document.getElementById("cvDiagBox"); diag.classList.remove("hidden"); diag.textContent = "Verifica...";
+      try { const r = await fetch(`${base}/health`, { cache: "no-store" }); diag.textContent = `OK (${r.status})`; } catch (e) { diag.textContent = `ERRORE: ${e.message}`; }
+    }
+
+    async function syncSpaggiariAndPropose() {
+      const base = (document.getElementById("bridgeUrlInput").value || "http://localhost:5050").replace(/\/+$/, "");
+      const uid = document.getElementById("cvUidInput").value.trim();
+      const password = document.getElementById("cvPassInput").value;
+      if (!uid || !password) return showToast("Inserisci UID e password.", "warn");
+      localStorage.setItem("cv_uid", uid); localStorage.setItem("cv_bridge_url", base);
+      try {
+        const res = await fetch(`${base}/sync`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid, password, days_ahead: 14 }) });
+        const data = await res.json();
+        if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
+        const rawTasks = Array.isArray(data.tasks) ? data.tasks : (Array.isArray(data.events) ? data.events : []);
+        state.tasks = rawTasks.map((t, i) => {
+          const title = String(t.title || t.subject || "Scuola").trim();
+          const due = String(t.due || t.evtDatetimeBegin || t.date || "2026-12-18").slice(0, 10);
+          const item = { id: String(t.id || `cv_${i}`), subject: title.replace(/\s*\(Verifica\/Int\.\)\s*$/i, "") || "Scuola", title, topic: String(t.topic || t.notes || "").trim(), type: t.category || "Compito", date: due, day: (new Date(`${due}T12:00:00`).getDay() + 6) % 7, done: Boolean(t.done) };
+          item.section = classifyTaskSection(item);
+          return item;
+        });
+        state.lessons = (Array.isArray(data.lessons) ? data.lessons : []).map((ls) => ({
+          date: String(ls.date || ls.evtDate || "").slice(0, 10),
+          hour: normalizeSchoolHour(ls.hour ?? ls.evtHPos),
+          subject: String(ls.subject || ls.subjectDesc || "Scuola").trim(),
+          teacher: String(ls.teacher || ls.authorName || "").trim(),
+          topic: String(ls.topic || ls.lessonArg || "").trim()
+        }));
+        state.proposals = [];
+        state.grid = buildDefaultGrid();
+        applyLessonsToSchedule(state.lessons);
+        generateAfternoonProposals(state.tasks.filter((t) => classifyTaskSection(t) !== "notes"));
+        saveState(); renderAll(); closeModal("modalSpaggiari");
+        document.getElementById("bridgeBadge").textContent = `Bridge: OK (${state.tasks.length}t / ${state.lessons.length}l)`;
+        showToast("Sincronizzazione completata.", "success");
+      } catch (e) { showToast(`Errore sync: ${e.message}`, "error"); }
+    }
+
+    function acceptProposal(id) {
+      const p = state.proposals.find((x) => x.id === id); if (!p) return;
+      p.status = "accepted";
+      if (state.grid[p.day]?.[p.hour]?.kind !== "sport") state.grid[p.day][p.hour] = { kind: "study", label: p.subject, subject: p.subject, topic: p.topic };
+      saveState(); renderAll();
+    }
+    function acceptAllProposals() { state.proposals.filter((p) => p.status === "pending").forEach((p) => acceptProposal(p.id)); }
+    function clearAllProposals() { state.proposals = state.proposals.filter((p) => p.status !== "pending"); saveState(); renderAll(); }
+    function resetScheduleToDefault() { state.grid = buildDefaultGrid(); applyLessonsToSchedule(state.lessons); saveState(); renderAll(); }
+    function hardResetLocalCache() { localStorage.removeItem(STORAGE_KEY); state = loadState(); saveState(); renderAll(); showToast("Cache svuotata.", "success"); }
+    function hideToast() { document.getElementById("toastBanner").classList.add("hidden"); }
+    function showToast(msg, type = "info") {
+      const b = document.getElementById("toastBanner"); const m = document.getElementById("toastMessage");
+      const st = { success: "bg-emerald-500/15 border-emerald-400/40 text-emerald-200", error: "bg-rose-500/15 border-rose-400/40 text-rose-200", warn: "bg-amber-500/15 border-amber-400/40 text-amber-200", info: "bg-sky-500/15 border-sky-400/40 text-sky-200" };
+      b.className = `rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 ${st[type] || st.info}`;
+      m.textContent = msg; b.classList.remove("hidden"); clearTimeout(showToast._t); showToast._t = setTimeout(hideToast, 4500);
+    }
+    function shiftWeek(d) { weekOffset += d; applyLessonsToSchedule(state.lessons); renderSchedule(); }
+    function goToCurrentWeek() { weekOffset = 0; applyLessonsToSchedule(state.lessons); renderSchedule(); }
+    function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
+    function openTaskModal() { openModal("modalTask"); }
+    function openSpaggiariModal() { openModal("modalSpaggiari"); }
+    function openWeatherModal() { openModal("modalWeather"); }
+    function openBooksModal() { renderBooksModal(); openModal("modalBooks"); }
+    function openMaintenanceModal() { document.getElementById("accountSummaryText").textContent = `UID: ${localStorage.getItem("cv_uid") || "nessuno"} • Endpoint: ${localStorage.getItem("cv_bridge_url") || "http://localhost:5050"}`; openModal("modalMaintenance"); }
+    function saveNewTaskAndPropose() {
+      const subject = document.getElementById("taskSubject").value;
+      const topic = document.getElementById("taskTopic").value.trim() || "Studio";
+      const day = Number(document.getElementById("taskDay").value);
+      const type = document.getElementById("taskType").value;
+      const task = { id: `t_${Date.now()}`, subject, title: subject, topic, type, section: type === "Verifica" ? "tests" : "homework", day, done: false };
+      state.tasks.unshift(task); generateAfternoonProposals([task]); saveState(); closeModal("modalTask"); renderAll();
+    }
     function switchTab(tab) {
-      ["oggi", "compiti", "tutor", "routine"].forEach((t) => {
-        document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab);
-      });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.className = "nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 " + (active ? "text-sky-300 bg-sky-500/15" : "text-slate-400 hover:text-white");
-      });
+      ["oggi", "compiti", "tutor", "routine"].forEach((t) => document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.className = "nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 " + (btn.dataset.tab === tab ? "text-sky-300 bg-sky-500/15" : "text-slate-400 hover:text-white"));
     }
-
     function updateClock() {
       const el = document.getElementById("liveClockText");
       if (el) el.textContent = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+      checkAlertsNow();
     }
-
     function renderAll() {
-      renderSchedule();
-      renderOverviewBuckets();
-      renderProposalsList();
-      renderTasks();
-      renderSubjectsBookGrid();
-      renderTutorChat();
+      renderSchedule(); renderOverviewBuckets(); renderProposalsList(); renderTasks(); renderSubjectsBookGrid(); renderTutorChat();
+      document.getElementById("veritasPill").textContent = state.veritas?.enabled ? `♻️ Veritas ${state.veritas.alertTime} attivo` : "♻️ Veritas disattivato";
     }
 
     applyLessonsToSchedule(state.lessons);
-    if (!state.proposals.length) {
-      generateAfternoonProposals(state.tasks.filter((t) => classifyTaskSection(t) !== "notes"));
-    }
-    updateClock();
-    setInterval(updateClock, 30000);
-    renderAll();
+    if (!state.proposals.length && state.tasks.length) generateAfternoonProposals(state.tasks.filter((t) => classifyTaskSection(t) !== "notes"));
+    updateClock(); setInterval(updateClock, 15000); renderAll();
   </script>
 </body>
 </html>
