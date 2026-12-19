@@ -33,6 +33,10 @@
       background: linear-gradient(135deg, rgba(30, 64, 175, 0.34), rgba(15, 23, 42, 0.85));
       border: 1.5px solid #38bdf8;
     }
+    .slot-holiday {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(76, 29, 149, 0.32));
+      border: 1px dashed rgba(167, 139, 250, 0.45);
+    }
     .slot-late-entry {
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(127, 29, 29, 0.45));
       border: 1.5px solid rgba(248, 113, 113, 0.85);
@@ -44,6 +48,10 @@
     .slot-study {
       background: linear-gradient(135deg, rgba(217, 119, 6, 0.28), rgba(146, 64, 14, 0.4));
       border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .slot-study-done {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 78, 59, 0.32));
+      border: 1px solid rgba(52, 211, 153, 0.55);
     }
     .slot-free {
       background: rgba(30, 41, 59, 0.55);
@@ -69,7 +77,7 @@
           <div class="flex items-center gap-2 text-xs text-slate-400 flex-wrap">
             <span id="liveDateText">Sabato 19 Dicembre</span>
             <span>•</span>
-            <span id="liveClockText" class="font-semibold text-slate-200">01:32</span>
+            <span id="liveClockText" class="font-semibold text-slate-200">--:--</span>
             <button type="button" onclick="openWeatherModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 transition cursor-pointer">☁️ 10°C</button>
           </div>
         </div>
@@ -105,6 +113,7 @@
     <div class="glass-panel rounded-2xl px-3 py-2 flex items-center justify-between gap-2 overflow-x-auto custom-scroll">
       <div class="flex items-center gap-1.5 text-[11px] shrink-0">
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Scuola</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/35 border-dashed whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> Vacanza</span>
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Calcio</span>
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Studio</span>
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/40 border-dashed whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> AI</span>
@@ -129,7 +138,7 @@
         <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-white">Agenda Settimanale (07:00 – 22:00)</h2>
-            <p class="text-xs text-slate-400">Clicca su una materia per vedere docente, argomento lezione e verifiche/compiti del giorno.</p>
+            <p class="text-xs text-slate-400">Clicca su una materia per vedere docente/argomento, oppure su uno slot libero/proposta per gestire lo studio.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
             <div class="inline-flex items-center rounded-xl bg-slate-900 border border-slate-700 overflow-hidden">
@@ -138,6 +147,7 @@
               <button onclick="shiftWeek(1)" class="px-2.5 py-1.5 hover:bg-slate-800 text-slate-200 font-semibold transition">Succ →</button>
             </div>
             <span id="weekRangeLabel" class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 font-medium">14 – 20 Dic 2026</span>
+            <button onclick="openMaintenanceModal()" class="px-2.5 py-1.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/35 text-violet-200 font-medium transition">Vacanze</button>
             <button onclick="resetScheduleToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-medium transition">Ripristina routine</button>
           </div>
         </div>
@@ -158,9 +168,12 @@
       </div>
 
       <div class="glass-panel rounded-2xl p-4 space-y-3">
-        <div>
-          <h3 class="text-sm font-bold text-white">Proposte Pomeridiane (16:00 – 20:00)</h3>
-          <p class="text-xs text-slate-400">Dopo rientro (14:00), pranzo e riordino (15:00), con controllo alert se non inizi.</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">Proposte Pomeridiane (16:00 – 20:00)</h3>
+            <p class="text-xs text-slate-400">Clicca una proposta per modificarla, cancellarla o segnarla come <strong>Fatta</strong> e passare subito al Tutor AI.</p>
+          </div>
+          <button type="button" onclick="openProposalEditor()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition whitespace-nowrap">+ Nuova Proposta</button>
         </div>
         <div id="proposalsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -206,7 +219,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <select id="tutorSubjectSelect" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
-              <option>Matematica</option><option>Fisica</option><option>Storia</option><option>Inglese</option><option>Scienze</option><option>Italiano</option><option>Filosofia</option>
+              <option>Matematica</option><option>Fisica</option><option>Storia</option><option>Inglese</option><option>Scienze</option><option>Italiano</option><option>Filosofia</option><option>Scienze Umane</option><option>Storia dell'Arte</option><option>Educazione Civica</option>
             </select>
             <input id="tutorTopicInput" type="text" placeholder="Argomento (es. Platone)" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white w-44" />
             <button type="button" onclick="startTutorQuiz()" class="px-3 py-1.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold transition">Avvia Quiz</button>
@@ -269,6 +282,51 @@
     </div>
   </div>
 
+  <!-- MODALE INSERIMENTO / MODIFICA PROPOSTA POMERIDIANA -->
+  <div id="modalProposal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="proposalModalTitle" class="text-base font-bold text-white">Nuova Proposta Pomeridiana</h3>
+        <button onclick="closeModal('modalProposal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <input type="hidden" id="propEditId" value="" />
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Materia</label>
+          <input id="propEditSubject" type="text" placeholder="es. Matematica, Filosofia..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Argomento / Attività di studio</label>
+          <textarea id="propEditTopic" rows="3" placeholder="es. Esercizi pag. 322 e ripasso..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">Giorno</label>
+            <select id="propEditDay" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+              <option value="0">LUN</option><option value="1">MAR</option><option value="2">MER</option><option value="3">GIO</option><option value="4">VEN</option><option value="5">SAB</option><option value="6">DOM</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Ora</label>
+            <select id="propEditHour" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+              <option value="15">15:00</option><option value="16" selected>16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <div class="flex gap-2">
+          <button id="propDeleteBtn" type="button" onclick="deleteProposalFromModal()" class="hidden px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 text-xs font-semibold">Elimina</button>
+          <button id="propDoneTutorBtn" type="button" onclick="completeProposalAndOpenTutor()" class="hidden px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">✅ Fatta → Tutor AI</button>
+        </div>
+        <div class="flex gap-2 ml-auto">
+          <button type="button" onclick="closeModal('modalProposal')" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Annulla</button>
+          <button type="button" onclick="saveProposalFromModal()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">Salva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="modalVeritas" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel rounded-2xl w-full max-w-lg p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -307,8 +365,11 @@
       <div class="flex items-center justify-between"><h3 class="text-base font-bold text-white">Sincronizza ClasseViva (Spaggiari)</h3><button onclick="closeModal('modalSpaggiari')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
       <div class="space-y-3 text-sm">
         <input id="bridgeUrlInput" type="text" value="http://localhost:5050" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-        <input id="cvUidInput" type="text" placeholder="Codice / Email ClasseViva" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-        <input id="cvPassInput" type="password" placeholder="Password (non salvata)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        <input id="cvUidInput" type="text" autocomplete="username" placeholder="Codice / Email ClasseViva" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        <div class="relative">
+          <input id="cvPassInput" type="password" autocomplete="current-password" placeholder="Password (non salvata)" class="w-full px-3 py-2 pr-10 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+          <button type="button" id="toggleCvPassBtn" onclick="toggleCvPasswordVisibility()" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm px-1.5 py-0.5 rounded-lg" title="Mostra/Nascondi password">👁️</button>
+        </div>
         <div id="cvDiagBox" class="hidden rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-[11px] font-mono text-slate-300"></div>
       </div>
       <div class="flex justify-end gap-2">
@@ -322,7 +383,7 @@
     <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="text-base font-bold text-white">Nuovo Compito</h3><button onclick="closeModal('modalTask')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
       <div class="space-y-3 text-sm">
-        <select id="taskSubject" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"><option>Matematica</option><option>Fisica</option><option>Storia</option><option>Inglese</option><option>Scienze</option><option>Italiano</option></select>
+        <select id="taskSubject" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"><option>Matematica</option><option>Fisica</option><option>Storia</option><option>Inglese</option><option>Scienze</option><option>Italiano</option><option>Filosofia</option><option>Scienze Umane</option></select>
         <input id="taskTopic" type="text" placeholder="Argomento / Consegna" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
         <div class="grid grid-cols-2 gap-2">
           <select id="taskDay" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white"><option value="0">LUN</option><option value="1">MAR</option><option value="2">MER</option><option value="3">GIO</option><option value="4" selected>VEN</option><option value="5">SAB</option><option value="6">DOM</option></select>
@@ -334,17 +395,57 @@
     </div>
   </div>
 
+  <!-- MODALE LIBRI, ISBN, CODICE ACQUISTO & PDF -->
   <div id="modalBooks" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="text-base font-bold text-white">Libri &amp; ISBN</h3><button onclick="closeModal('modalBooks')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+    <div class="glass-panel rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scroll p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-white">📚 Libri, ISBN, Codice Acquisto &amp; PDF</h3>
+          <p class="text-xs text-slate-400">Inserisci o modifica i tuoi libri scolastici, salva il codice del libro acquistato e collega il PDF per aprirlo o scaricarlo al volo.</p>
+        </div>
+        <button onclick="closeModal('modalBooks')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <!-- Form aggiunta nuovo libro -->
+      <div class="rounded-2xl border border-violet-400/30 bg-violet-950/20 p-3.5 space-y-2.5 text-xs">
+        <div class="font-bold text-violet-200">+ Aggiungi nuovo libro</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <input id="newBookSubject" type="text" placeholder="Materia (es. Filosofia)" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          <input id="newBookTitle" type="text" placeholder="Titolo del libro" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          <input id="newBookIsbn" type="text" placeholder="ISBN (es. 978-88-...)" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono" />
+          <input id="newBookCode" type="text" placeholder="Codice attivazione / acquisto" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="newBookPdfUrl" type="url" placeholder="Link PDF o portale editore (https://...)" class="flex-1 min-w-[220px] px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          <button type="button" onclick="addNewBook()" class="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold transition whitespace-nowrap">+ Aggiungi Libro</button>
+        </div>
+      </div>
+
       <div id="booksEditorList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
   </div>
 
+  <!-- MODALE ACCOUNT, CACHE & VACANZE -->
   <div id="modalMaintenance" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="text-base font-bold text-white">Account &amp; Cache</h3><button onclick="closeModal('modalMaintenance')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="text-base font-bold text-white">Account, Vacanze &amp; Cache</h3><button onclick="closeModal('modalMaintenance')" class="text-slate-400 hover:text-white text-lg">✕</button></div>
       <p id="accountSummaryText" class="text-xs text-slate-400"></p>
+
+      <div class="rounded-2xl border border-violet-400/30 bg-slate-900/75 p-3 space-y-2.5 text-xs">
+        <div class="font-bold text-violet-200">🎄 Periodo di Vacanze / Chiusura Scolastica</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">Dal</label>
+            <input id="holidayStartInput" type="date" onchange="updateHolidaySettings()" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Al</label>
+            <input id="holidayEndInput" type="date" onchange="updateHolidaySettings()" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          </div>
+        </div>
+        <button type="button" onclick="applyHolidayFilterNow()" class="w-full py-1.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/35 font-semibold transition">Riapplica filtro vacanze ora</button>
+      </div>
+
       <div class="flex flex-wrap gap-2">
         <button onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs font-semibold">⬇️ Esporta JSON</button>
         <label class="px-3 py-2 rounded-xl bg-sky-500/20 text-sky-200 border border-sky-400/40 text-xs font-semibold cursor-pointer">⬆️ Importa JSON<input type="file" accept="application/json,.json" class="hidden" onchange="importBackupJson(this)" /></label>
@@ -364,14 +465,18 @@
     const DAYS = ["LUN", "MAR", "MER", "GIO", "VEN", "SAB", "DOM"];
     const HOURS = Array.from({ length: 16 }, (_, i) => i + 7);
     const STORAGE_KEY = "matchday_study_state_v1";
-    const ANCHOR_TODAY = new Date(2026, 11, 18);
+    const ANCHOR_TODAY = new Date(); // Usa la data reale corrente
+
+    const DEFAULT_HOLIDAYS = [
+      { label: "Vacanze di Natale", start: "2026-12-24", end: "2027-01-06" }
+    ];
 
     const DEFAULT_BOOKS = {
-      Matematica: { title: "Matematica.azzurro Vol. 4", isbn: "978-88-08-49912-4" },
-      Fisica: { title: "Le traiettorie della Fisica", isbn: "978-88-08-82014-0" },
-      Storia: { title: "Noi e la Storia Vol. 3", isbn: "978-88-24-77501-2" },
-      Inglese: { title: "Performer Heritage B2", isbn: "978-88-83-39610-3" },
-      Scienze: { title: "Chimica & Biologia Plus", isbn: "978-88-08-64120-7" }
+      Matematica: { title: "Matematica.azzurro Vol. 4", isbn: "978-88-08-49912-4", accessCode: "", pdfUrl: "" },
+      Fisica: { title: "Le traiettorie della Fisica", isbn: "978-88-08-82014-0", accessCode: "", pdfUrl: "" },
+      Storia: { title: "Noi e la Storia Vol. 3", isbn: "978-88-24-77501-2", accessCode: "", pdfUrl: "" },
+      Inglese: { title: "Performer Heritage B2", isbn: "978-88-83-39610-3", accessCode: "", pdfUrl: "" },
+      Scienze: { title: "Chimica & Biologia Plus", isbn: "978-88-08-64120-7", accessCode: "", pdfUrl: "" }
     };
 
     const DEFAULT_VERITAS = {
@@ -392,6 +497,15 @@
       const base = new Date(ANCHOR_TODAY.getFullYear(), ANCHOR_TODAY.getMonth(), ANCHOR_TODAY.getDate());
       base.setDate(base.getDate() - ((base.getDay() + 6) % 7) + offset * 7);
       return base;
+    }
+
+    function getHolidayInfo(iso) {
+      const list = Array.isArray(state?.holidays) && state.holidays.length ? state.holidays : DEFAULT_HOLIDAYS;
+      return list.find((h) => iso >= h.start && iso <= h.end) || null;
+    }
+
+    function isHolidayIso(iso) {
+      return Boolean(getHolidayInfo(iso));
     }
 
     function buildDefaultGrid() {
@@ -423,6 +537,20 @@
       return HOURS.includes(h) ? h : 8;
     }
 
+    function normalizeBooks(booksObj) {
+      const merged = {};
+      const src = booksObj && typeof booksObj === "object" ? booksObj : DEFAULT_BOOKS;
+      Object.entries(src).forEach(([subj, b]) => {
+        merged[subj] = {
+          title: b?.title || "",
+          isbn: b?.isbn || "",
+          accessCode: b?.accessCode || "",
+          pdfUrl: b?.pdfUrl || ""
+        };
+      });
+      return merged;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -432,7 +560,8 @@
             grid: p.grid || buildDefaultGrid(),
             tasks: Array.isArray(p.tasks) ? p.tasks : [],
             lessons: Array.isArray(p.lessons) ? p.lessons : [],
-            books: { ...DEFAULT_BOOKS, ...(p.books || {}) },
+            books: normalizeBooks({ ...DEFAULT_BOOKS, ...(p.books || {}) }),
+            holidays: Array.isArray(p.holidays) && p.holidays.length ? p.holidays : [...DEFAULT_HOLIDAYS],
             proposals: Array.isArray(p.proposals) ? p.proposals : [],
             alarms: Array.isArray(p.alarms) ? p.alarms : [{ id: "al1", time: "20:00", title: "Portare fuori bidoni Veritas", enabled: true }],
             veritas: { ...DEFAULT_VERITAS, ...(p.veritas || {}), schedule: { ...DEFAULT_VERITAS.schedule, ...(p.veritas?.schedule || {}) } },
@@ -444,7 +573,8 @@
         grid: buildDefaultGrid(),
         tasks: [],
         lessons: [],
-        books: { ...DEFAULT_BOOKS },
+        books: normalizeBooks(DEFAULT_BOOKS),
+        holidays: [...DEFAULT_HOLIDAYS],
         proposals: [],
         alarms: [{ id: "al1", time: "20:00", title: "Portare fuori bidoni Veritas", enabled: true }],
         veritas: { ...DEFAULT_VERITAS, schedule: { ...DEFAULT_VERITAS.schedule } },
@@ -458,8 +588,25 @@
 
     function applyLessonsToSchedule(lessons) {
       const monday = getWeekMonday(weekOffset);
-      const weekDates = new Set(DAYS.map((_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return formatIsoDate(d); }));
-      for (let d = 0; d < 5; d++) for (let h = 8; h <= 13; h++) if (state.grid?.[d]?.[h]?.kind !== "sport") state.grid[d][h] = { kind: "school_empty", label: "Scuola", subject: "" };
+      const weekDates = DAYS.map((_, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return formatIsoDate(d);
+      });
+      const weekDatesSet = new Set(weekDates);
+
+      for (let d = 0; d < 5; d++) {
+        const iso = weekDates[d];
+        const hol = getHolidayInfo(iso);
+        for (let h = 8; h <= 13; h++) {
+          if (state.grid?.[d]?.[h]?.kind === "sport") continue;
+          if (hol) {
+            state.grid[d][h] = { kind: "holiday", label: "Vacanza", subject: hol.label || "Vacanze scolastiche", topic: "Scuola chiusa per vacanza." };
+          } else {
+            state.grid[d][h] = { kind: "school_empty", label: "Scuola", subject: "" };
+          }
+        }
+      }
 
       const byExact = new Map();
       const byDayHour = new Map();
@@ -470,14 +617,14 @@
         const d = dt && !Number.isNaN(dt.getTime()) ? (dt.getDay() + 6) % 7 : Number(ls.day);
         if (d >= 0 && d < 5 && HOURS.includes(h)) {
           const item = { date: iso, hour: h, subject: ls.subject || ls.subjectDesc || "Scuola", teacher: ls.teacher || ls.authorName || "", topic: ls.topic || ls.lessonArg || "" };
-          if (weekDates.has(iso)) byExact.set(`${iso}_${h}`, item);
+          if (weekDatesSet.has(iso)) byExact.set(`${iso}_${h}`, item);
           else if (!byDayHour.has(`${d}_${h}`)) byDayHour.set(`${d}_${h}`, item);
         }
       });
 
       for (let d = 0; d < 5; d++) {
-        const dt = new Date(monday); dt.setDate(monday.getDate() + d);
-        const iso = formatIsoDate(dt);
+        const iso = weekDates[d];
+        if (isHolidayIso(iso)) continue; // NON iniettare materie né fallback nei giorni di vacanza
         for (let h = 8; h <= 13; h++) {
           if (state.grid[d][h]?.kind === "sport") continue;
           const ls = byExact.get(`${iso}_${h}`) || byDayHour.get(`${d}_${h}`);
@@ -487,7 +634,7 @@
 
       (state.tasks || []).filter((t) => classifyTaskSection(t) === "notes").forEach((n) => {
         const iso = String(n.date || "").slice(0, 10);
-        if (!weekDates.has(iso)) return;
+        if (!weekDatesSet.has(iso) || isHolidayIso(iso)) return;
         const m = `${n.title || ""} ${n.topic || ""}`.toLowerCase().match(/entrat[ai]\s+alle\s+(\d{1,2})|entrano\s+alle\s+(\d{1,2})|entra\s+alle\s+(\d{1,2})/);
         if (m) {
           const entryHour = Number(m[1] || m[2] || m[3]);
@@ -498,46 +645,199 @@
     }
 
     function generateAfternoonProposals(tasks) {
-      const occupied = new Set(state.proposals.filter((p) => p.status === "pending").map((p) => `${p.day}_${p.hour}`));
+      const monday = getWeekMonday(weekOffset);
+      const occupied = new Set(state.proposals.filter((p) => p.status === "pending" || p.status === "accepted").map((p) => `${p.day}_${p.hour}`));
       (tasks || []).forEach((t, idx) => {
         const d = Number.isInteger(t.day) ? t.day : idx % 5;
+        const dt = new Date(monday);
+        dt.setDate(monday.getDate() + d);
+        const iso = formatIsoDate(dt);
+        if (isHolidayIso(iso)) return; // Salta proposte automatiche nei giorni di vacanza
         for (const h of [16, 17, 18, 19]) {
           const key = `${d}_${h}`;
           const cell = state.grid?.[d]?.[h];
-          if (cell?.kind !== "school" && cell?.kind !== "late_entry" && cell?.kind !== "sport" && !occupied.has(key)) {
+          if (cell?.kind !== "school" && cell?.kind !== "holiday" && cell?.kind !== "late_entry" && cell?.kind !== "sport" && !occupied.has(key)) {
             occupied.add(key);
-            state.proposals.push({ id: `prop_${t.id}_${d}_${h}`, taskId: t.id, day: d, hour: h, subject: t.subject || "Studio", topic: t.topic || "Ripasso", status: "pending" });
+            state.proposals.push({
+              id: `prop_${t.id}_${d}_${h}`,
+              taskId: t.id,
+              day: d,
+              hour: h,
+              subject: t.subject || "Studio",
+              topic: t.topic || "Ripasso",
+              status: "pending"
+            });
             break;
           }
         }
       });
     }
 
+    // --- GESTIONE PROPOSTE POMERIDIANE (INSERISCI / MODIFICA / CANCELLA / FATTA -> TUTOR) ---
+    function openProposalEditor(proposalId = null, defaultDay = null, defaultHour = null) {
+      const modal = document.getElementById("modalProposal");
+      const titleEl = document.getElementById("proposalModalTitle");
+      const idEl = document.getElementById("propEditId");
+      const subjEl = document.getElementById("propEditSubject");
+      const topicEl = document.getElementById("propEditTopic");
+      const dayEl = document.getElementById("propEditDay");
+      const hourEl = document.getElementById("propEditHour");
+      const delBtn = document.getElementById("propDeleteBtn");
+      const doneBtn = document.getElementById("propDoneTutorBtn");
+
+      if (proposalId) {
+        const prop = state.proposals.find((p) => p.id === proposalId);
+        if (!prop) return;
+        titleEl.textContent = "Modifica Proposta Pomeridiana";
+        idEl.value = prop.id;
+        subjEl.value = prop.subject || "";
+        topicEl.value = prop.topic || "";
+        dayEl.value = String(prop.day ?? 0);
+        hourEl.value = String(prop.hour ?? 16);
+        delBtn.classList.remove("hidden");
+        doneBtn.classList.remove("hidden");
+      } else {
+        titleEl.textContent = "Nuova Proposta Pomeridiana";
+        idEl.value = "";
+        subjEl.value = "";
+        topicEl.value = "";
+        dayEl.value = String(defaultDay !== null ? defaultDay : ((new Date().getDay() + 6) % 7));
+        hourEl.value = String(defaultHour !== null ? defaultHour : 16);
+        delBtn.classList.add("hidden");
+        doneBtn.classList.add("hidden");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function saveProposalFromModal() {
+      const id = document.getElementById("propEditId").value.trim();
+      const subject = document.getElementById("propEditSubject").value.trim() || "Studio";
+      const topic = document.getElementById("propEditTopic").value.trim() || "Ripasso pomeridiano";
+      const day = Number(document.getElementById("propEditDay").value);
+      const hour = Number(document.getElementById("propEditHour").value);
+
+      if (id) {
+        const prop = state.proposals.find((p) => p.id === id);
+        if (prop) {
+          prop.subject = subject;
+          prop.topic = topic;
+          prop.day = day;
+          prop.hour = hour;
+          showToast("Proposta aggiornata.", "success");
+        }
+      } else {
+        state.proposals.unshift({
+          id: `prop_man_${Date.now()}`,
+          taskId: null,
+          day,
+          hour,
+          subject,
+          topic,
+          status: "pending"
+        });
+        showToast("Nuova proposta aggiunta.", "success");
+      }
+      saveState();
+      closeModal("modalProposal");
+      renderAll();
+    }
+
+    function deleteProposalFromModal() {
+      const id = document.getElementById("propEditId").value.trim();
+      if (!id) return;
+      state.proposals = state.proposals.filter((p) => p.id !== id);
+      saveState();
+      closeModal("modalProposal");
+      renderAll();
+      showToast("Proposta eliminata.", "warn");
+    }
+
+    function deleteProposalById(id) {
+      state.proposals = state.proposals.filter((p) => p.id !== id);
+      saveState();
+      renderAll();
+      showToast("Proposta eliminata.", "warn");
+    }
+
+    function markProposalDoneAndTutor(proposalId) {
+      const prop = state.proposals.find((p) => p.id === proposalId);
+      if (!prop) return;
+      prop.status = "done";
+      if (state.grid?.[prop.day]?.[prop.hour]?.kind !== "sport") {
+        state.grid[prop.day][prop.hour] = {
+          kind: "study_done",
+          label: `✓ ${prop.subject}`,
+          subject: prop.subject,
+          topic: prop.topic
+        };
+      }
+      saveState();
+      renderAll();
+      openTutorWithTopic(prop.subject, prop.topic);
+    }
+
+    function completeProposalAndOpenTutor() {
+      const id = document.getElementById("propEditId").value.trim();
+      closeModal("modalProposal");
+      if (id) markProposalDoneAndTutor(id);
+    }
+
+    function openTutorWithTopic(subject, topic) {
+      switchTab("tutor");
+      const sel = document.getElementById("tutorSubjectSelect");
+      const inp = document.getElementById("tutorTopicInput");
+      if (sel) {
+        const match = Array.from(sel.options).find((o) => o.value.toLowerCase() === String(subject || "").toLowerCase() || String(subject || "").toLowerCase().includes(o.value.toLowerCase()));
+        if (match) sel.value = match.value;
+        else {
+          const opt = document.createElement("option");
+          opt.value = subject || "Studio";
+          opt.textContent = subject || "Studio";
+          sel.appendChild(opt);
+          sel.value = opt.value;
+        }
+      }
+      if (inp) inp.value = topic || subject || "";
+      startTutorQuiz();
+      showToast("Attività segnata come fatta! Quiz di verifica pronto nel Tutor AI.", "success");
+    }
+
     function renderProposalsList() {
       const wrap = document.getElementById("proposalsList");
       const counter = document.getElementById("proposalCounter");
-      const pending = (state.proposals || []).filter((p) => p.status === "pending");
+      const visible = (state.proposals || []).filter((p) => p.status === "pending" || p.status === "done");
+      const pendingCount = (state.proposals || []).filter((p) => p.status === "pending").length;
       if (counter) {
-        counter.textContent = `${pending.length} ${pending.length === 1 ? "proposta attiva" : "proposte attive"}`;
+        counter.textContent = `${pendingCount} ${pendingCount === 1 ? "proposta attiva" : "proposte attive"}`;
       }
       if (!wrap) return;
-      if (!pending.length) {
-        wrap.innerHTML = `<div class="col-span-full text-xs text-slate-400">Nessuna proposta pomeridiana in sospeso.</div>`;
+      if (!visible.length) {
+        wrap.innerHTML = `<div class="col-span-full text-xs text-slate-400">Nessuna proposta pomeridiana. Usa <strong>+ Nuova Proposta</strong> per aggiungerne una.</div>`;
         return;
       }
-      wrap.innerHTML = pending.map((p) => `
-        <div class="rounded-2xl border border-dashed border-sky-400/50 bg-sky-500/10 p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold text-white">${escapeHTML(p.subject || "Studio")}</span>
-            <span class="text-[11px] font-mono text-sky-300">${DAYS[p.day] || ""} ${String(p.hour).padStart(2, "0")}:00</span>
-          </div>
-          <p class="text-xs text-slate-200 line-clamp-2">${escapeHTML(p.topic || "Ripasso pomeridiano")}</p>
-          <div class="flex items-center justify-end gap-1.5 pt-1">
-            <button type="button" onclick="rejectOrShiftProposal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 text-[11px] font-semibold">Sposta</button>
-            <button type="button" onclick="acceptProposal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 text-[11px] font-bold">Accetta</button>
+      wrap.innerHTML = visible.map((p) => {
+        const isDone = p.status === "done";
+        return `
+        <div class="rounded-2xl border ${isDone ? "border-emerald-400/50 bg-emerald-500/10" : "border-dashed border-sky-400/50 bg-sky-500/10"} p-3.5 space-y-2 transition">
+          <button type="button" onclick="openProposalEditor('${p.id}')" class="w-full text-left space-y-1 cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-white flex items-center gap-1.5">${isDone ? "✅" : "📘"} ${escapeHTML(p.subject || "Studio")}</span>
+              <span class="text-[11px] font-mono ${isDone ? "text-emerald-300" : "text-sky-300"}">${DAYS[p.day] || ""} ${String(p.hour).padStart(2, "0")}:00</span>
+            </div>
+            <p class="text-xs text-slate-200 line-clamp-2">${escapeHTML(p.topic || "Ripasso pomeridiano")}</p>
+          </button>
+          <div class="flex flex-wrap items-center justify-end gap-1.5 pt-1">
+            <button type="button" onclick="openProposalEditor('${p.id}')" class="px-2 py-1 rounded-lg bg-slate-900/90 text-slate-200 border border-slate-700 text-[11px] font-semibold">Modifica</button>
+            <button type="button" onclick="deleteProposalById('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-200 border border-rose-400/35 text-[11px] font-semibold">Cancella</button>
+            ${isDone
+              ? `<button type="button" onclick="openTutorWithTopic(${JSON.stringify(String(p.subject || "Studio"))}, ${JSON.stringify(String(p.topic || ""))})" class="px-2.5 py-1 rounded-lg bg-violet-500 text-white text-[11px] font-bold">🤖 Tutor AI</button>`
+              : `<button type="button" onclick="markProposalDoneAndTutor('${p.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-bold">✅ Fatta → Tutor</button>
+                 <button type="button" onclick="acceptProposal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 text-[11px] font-bold">Accetta</button>`
+            }
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function rejectOrShiftProposal(proposalId) {
@@ -550,7 +850,7 @@
           if (d === prop.day && h === prop.hour) continue;
           const cell = state.grid?.[d]?.[h];
           const key = `${d}_${h}`;
-          if (cell?.kind !== "sport" && cell?.kind !== "school" && cell?.kind !== "late_entry" && !occupied.has(key)) {
+          if (cell?.kind !== "sport" && cell?.kind !== "school" && cell?.kind !== "holiday" && cell?.kind !== "late_entry" && !occupied.has(key)) {
             prop.day = d;
             prop.hour = h;
             saveState();
@@ -572,7 +872,10 @@
       document.getElementById("weekRangeLabel").textContent = `${monday.getDate()} – ${sunday.getDate()} ${monday.toLocaleDateString("it-IT", { month: "short", year: "numeric" })}`;
       document.getElementById("scheduleHeaderRow").innerHTML = `<th class="p-2.5 text-left w-20 font-semibold">Ora</th>` + DAYS.map((lbl, i) => {
         const dt = new Date(monday); dt.setDate(monday.getDate() + i);
-        return `<th class="p-2.5 text-center font-semibold">${lbl} <span class="block text-[11px] text-slate-400">${dt.getDate()}${i === 5 ? " • No Scuola" : i === 6 ? " • Match" : ""}</span></th>`;
+        const iso = formatIsoDate(dt);
+        const hol = getHolidayInfo(iso);
+        const sub = hol ? " • Vacanza" : i === 5 ? " • No Scuola" : i === 6 ? " • Match" : "";
+        return `<th class="p-2.5 text-center font-semibold">${lbl} <span class="block text-[11px] ${hol ? "text-violet-300" : "text-slate-400"}">${dt.getDate()}${sub}</span></th>`;
       }).join("");
 
       const pendingMap = new Map(state.proposals.filter((p) => p.status === "pending").map((p) => [`${p.day}_${p.hour}`, p]));
@@ -586,9 +889,11 @@
           let label = cell.label;
           if (prop) { cls = "slot-proposal text-sky-100"; label = `AI: ${prop.subject}`; }
           else if (cell.kind === "sport") cls = "slot-sport text-rose-100 font-semibold";
+          else if (cell.kind === "holiday") cls = "slot-holiday text-violet-200 font-semibold";
           else if (cell.kind === "late_entry") cls = "slot-late-entry text-red-100 font-semibold";
           else if (cell.kind === "school") cls = "slot-school text-emerald-50 font-semibold";
           else if (cell.kind === "school_empty") cls = "slot-school-empty text-sky-100 font-semibold";
+          else if (cell.kind === "study_done") cls = "slot-study-done text-emerald-100 font-semibold";
           else if (cell.kind === "study") cls = "slot-study text-amber-100 font-semibold";
           return `<td class="p-1"><button onclick="openSlotModal(${d},${h},'${iso}')" class="w-full h-11 rounded-xl px-1.5 text-[11px] truncate ${cls}">${escapeHTML(label)}</button></td>`;
         }).join("");
@@ -603,7 +908,12 @@
       document.getElementById("slotModalTitle").textContent = `${DAYS[d]} ${iso} • ${String(h).padStart(2, "0")}:00`;
       if (prop) {
         document.getElementById("slotModalBody").innerHTML = `<p><strong class="text-sky-300">Proposta studio:</strong> ${escapeHTML(prop.subject)}</p><p><strong>Argomento:</strong> ${escapeHTML(prop.topic)}</p>`;
-        document.getElementById("slotModalActions").innerHTML = `<button onclick="acceptProposal('${prop.id}'); closeModal('modalSlot');" class="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Accetta</button>`;
+        document.getElementById("slotModalActions").innerHTML = `
+          <button onclick="closeModal('modalSlot'); openProposalEditor('${prop.id}');" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold">Modifica</button>
+          <button onclick="closeModal('modalSlot'); deleteProposalById('${prop.id}');" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 text-xs font-semibold">Cancella</button>
+          <button onclick="closeModal('modalSlot'); markProposalDoneAndTutor('${prop.id}');" class="px-3 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-bold">✅ Fatta → Tutor</button>
+          <button onclick="acceptProposal('${prop.id}'); closeModal('modalSlot');" class="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">Accetta</button>
+        `;
       } else {
         const tasksHtml = dayTasks.length
           ? `<div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5"><p class="font-bold text-rose-300">Verifiche / Compiti del giorno:</p>${dayTasks.map((t) => `<div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2"><div class="font-semibold text-white">${escapeHTML(t.title || t.subject)}</div><div class="text-[11px] text-slate-300">${escapeHTML(t.topic || "")}</div></div>`).join("")}</div>`
@@ -614,7 +924,8 @@
           <p><strong>Argomento lezione:</strong> ${cell.topic ? escapeHTML(cell.topic) : '<span class="text-slate-400">Nessun argomento registrato per questa ora</span>'}</p>
           ${tasksHtml}
         `;
-        document.getElementById("slotModalActions").innerHTML = `<button onclick="closeModal('modalSlot')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>`;
+        const addPropBtn = h >= 14 ? `<button onclick="closeModal('modalSlot'); openProposalEditor(null, ${d}, ${h});" class="px-3 py-2 rounded-xl bg-sky-500/20 text-sky-200 border border-sky-400/35 text-xs font-semibold">+ Proposta qui</button>` : "";
+        document.getElementById("slotModalActions").innerHTML = `${addPropBtn}<button onclick="closeModal('modalSlot')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>`;
       }
       openModal("modalSlot");
     }
@@ -736,12 +1047,92 @@
         : `<div class="text-xs text-slate-400">Nessun elemento.</div>`;
     }
 
+    // --- GESTIONE LIBRI, ISBN, CODICE ACQUISTO & PDF ---
+    function addNewBook() {
+      const subj = document.getElementById("newBookSubject").value.trim();
+      const title = document.getElementById("newBookTitle").value.trim();
+      const isbn = document.getElementById("newBookIsbn").value.trim();
+      const accessCode = document.getElementById("newBookCode").value.trim();
+      const pdfUrl = document.getElementById("newBookPdfUrl").value.trim();
+      if (!subj) return showToast("Inserisci il nome della materia.", "warn");
+      state.books[subj] = { title: title || `Libro di ${subj}`, isbn, accessCode, pdfUrl };
+      document.getElementById("newBookSubject").value = "";
+      document.getElementById("newBookTitle").value = "";
+      document.getElementById("newBookIsbn").value = "";
+      document.getElementById("newBookCode").value = "";
+      document.getElementById("newBookPdfUrl").value = "";
+      saveState();
+      renderBooksModal();
+      renderSubjectsBookGrid();
+      showToast(`Libro "${subj}" salvato.`, "success");
+    }
+
+    function deleteBook(subj) {
+      delete state.books[subj];
+      saveState();
+      renderBooksModal();
+      renderSubjectsBookGrid();
+      showToast(`Libro "${subj}" rimosso.`, "warn");
+    }
+
     function renderBooksModal() {
-      document.getElementById("booksEditorList").innerHTML = Object.entries(state.books).map(([subj, b]) => `<div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-3.5 space-y-2"><div class="text-sm font-bold text-white">${escapeHTML(subj)}</div><input type="text" value="${escapeHTML(b.title || "")}" onchange="state.books['${subj}'].title=this.value; saveState();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" /><input type="text" value="${escapeHTML(b.isbn || "")}" onchange="state.books['${subj}'].isbn=this.value; saveState();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-mono" /></div>`).join("");
+      const entries = Object.entries(state.books || {});
+      document.getElementById("booksEditorList").innerHTML = entries.map(([subj, b]) => {
+        const cleanIsbn = String(b.isbn || "").replace(/[^0-9X]/gi, "");
+        const hasPdf = Boolean(b.pdfUrl);
+        return `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-white">${escapeHTML(subj)}</span>
+            <button type="button" onclick="deleteBook(${JSON.stringify(String(subj))})" class="text-[11px] px-2 py-0.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30">Elimina</button>
+          </div>
+          <input type="text" placeholder="Titolo libro" value="${escapeHTML(b.title || "")}" onchange="state.books[${JSON.stringify(String(subj))}].title=this.value; saveState(); renderSubjectsBookGrid();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" placeholder="ISBN" value="${escapeHTML(b.isbn || "")}" onchange="state.books[${JSON.stringify(String(subj))}].isbn=this.value; saveState(); renderSubjectsBookGrid();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono" />
+            <input type="text" placeholder="Codice libro acquistato" value="${escapeHTML(b.accessCode || "")}" onchange="state.books[${JSON.stringify(String(subj))}].accessCode=this.value; saveState(); renderSubjectsBookGrid();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-amber-200 font-mono" />
+          </div>
+          <input type="url" placeholder="Link PDF / Portale editore (https://...)" value="${escapeHTML(b.pdfUrl || "")}" onchange="state.books[${JSON.stringify(String(subj))}].pdfUrl=this.value; saveState(); renderBooksModal(); renderSubjectsBookGrid();" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-sky-200" />
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            ${hasPdf ? `<a href="${escapeHTML(b.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35 font-semibold">📄 Apri / Scarica PDF ↗</a>` : `<span class="text-[11px] text-slate-500">Nessun link PDF impostato</span>`}
+            ${b.accessCode ? `<button type="button" onclick="copyDetailText(${JSON.stringify(String(b.accessCode))})" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/35 font-semibold">🔑 Copia codice</button>` : ""}
+            ${cleanIsbn ? `<a href="https://openlibrary.org/isbn/${escapeHTML(cleanIsbn)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 font-semibold">Scheda ISBN ↗</a>` : ""}
+          </div>
+        </div>
+      `;
+      }).join("");
     }
 
     function renderSubjectsBookGrid() {
-      document.getElementById("subjectsBookGrid").innerHTML = Object.entries(state.books).map(([subj, b]) => `<div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4"><div class="text-sm font-bold text-white">${escapeHTML(subj)}</div><div class="text-xs text-slate-300">${escapeHTML(b.title || "")}</div><div class="text-[11px] font-mono text-violet-300">${escapeHTML(b.isbn || "—")}</div></div>`).join("");
+      document.getElementById("subjectsBookGrid").innerHTML = Object.entries(state.books || {}).map(([subj, b]) => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 space-y-1.5">
+          <div class="text-sm font-bold text-white">${escapeHTML(subj)}</div>
+          <div class="text-xs text-slate-300">${escapeHTML(b.title || "")}</div>
+          <div class="text-[11px] font-mono text-violet-300">ISBN: ${escapeHTML(b.isbn || "—")}</div>
+          ${b.accessCode ? `<div class="text-[11px] font-mono text-amber-300">Codice: ${escapeHTML(b.accessCode)}</div>` : ""}
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${b.pdfUrl ? `<a href="${escapeHTML(b.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 font-semibold">📄 PDF ↗</a>` : ""}
+            ${b.accessCode ? `<button type="button" onclick="copyDetailText(${JSON.stringify(String(b.accessCode))})" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-200 border border-amber-400/30 font-semibold">Copia codice</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- VACANZE ---
+    function updateHolidaySettings() {
+      const start = document.getElementById("holidayStartInput").value;
+      const end = document.getElementById("holidayEndInput").value;
+      if (!start || !end) return;
+      state.holidays = [{ label: "Vacanze di Natale", start, end }];
+      saveState();
+    }
+
+    function applyHolidayFilterNow() {
+      updateHolidaySettings();
+      state.grid = buildDefaultGrid();
+      applyLessonsToSchedule(state.lessons);
+      saveState();
+      renderAll();
+      showToast("Filtro vacanze riapplicato all'agenda.", "success");
     }
 
     function renderTutorChat() {
@@ -756,8 +1147,10 @@
         : mode === "excellence"
           ? [{ label: "Sfide & Avanzato", url: `https://www.google.com/search?q=${encodeURIComponent(q + " esercizi avanzati")}` }, { label: "Approfondimento", url: `https://www.youtube.com/results?search_query=${encodeURIComponent(q + " approfondimento")}` }]
           : [{ label: "Ricerca", url: `https://www.google.com/search?q=${encodeURIComponent(q)}` }];
-      const isbn = (state.books?.[subj]?.isbn || "").replace(/[^0-9X]/gi, "");
+      const book = state.books?.[subj];
+      const isbn = (book?.isbn || "").replace(/[^0-9X]/gi, "");
       if (isbn) links.push({ label: "ISBN", url: `https://openlibrary.org/isbn/${isbn}` });
+      if (book?.pdfUrl) links.push({ label: "PDF Libro", url: book.pdfUrl });
       return links;
     }
 
@@ -879,7 +1272,13 @@
         try {
           const parsed = JSON.parse(String(reader.result || "{}"));
           const cand = parsed?.state && typeof parsed.state === "object" ? parsed.state : parsed;
-          state = { ...state, ...cand, books: { ...DEFAULT_BOOKS, ...(cand.books || {}) }, veritas: { ...DEFAULT_VERITAS, ...(cand.veritas || {}) } };
+          state = {
+            ...state,
+            ...cand,
+            books: normalizeBooks({ ...DEFAULT_BOOKS, ...(cand.books || {}) }),
+            holidays: Array.isArray(cand.holidays) && cand.holidays.length ? cand.holidays : [...DEFAULT_HOLIDAYS],
+            veritas: { ...DEFAULT_VERITAS, ...(cand.veritas || {}) }
+          };
           applyLessonsToSchedule(state.lessons);
           saveState(); renderAll();
           showToast(`Backup "${file.name}" importato.`, "success");
@@ -899,16 +1298,30 @@
       const base = (document.getElementById("bridgeUrlInput").value || "http://localhost:5050").replace(/\/+$/, "");
       const uid = document.getElementById("cvUidInput").value.trim();
       const password = document.getElementById("cvPassInput").value;
-      if (!uid || !password) return showToast("Inserisci UID e password.", "warn");
+      const diag = document.getElementById("cvDiagBox");
+      if (diag) {
+        diag.classList.remove("hidden");
+        diag.className = "rounded-xl border border-sky-500/40 bg-slate-950/80 p-2.5 text-[11px] font-mono text-sky-200";
+        diag.textContent = "Sincronizzazione in corso...";
+      }
+      if (!uid || !password) {
+        if (diag) {
+          diag.className = "rounded-xl border border-amber-500/40 bg-slate-950/80 p-2.5 text-[11px] font-mono text-amber-200";
+          diag.textContent = "Inserisci UID e password.";
+        }
+        return showToast("Inserisci UID e password.", "warn");
+      }
       localStorage.setItem("cv_uid", uid); localStorage.setItem("cv_bridge_url", base);
       try {
         const res = await fetch(`${base}/sync`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid, password, days_ahead: 14 }) });
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (_) { throw new Error(`Risposta non JSON (HTTP ${res.status}): ${rawText.slice(0, 120)}`); }
         if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
         const rawTasks = Array.isArray(data.tasks) ? data.tasks : (Array.isArray(data.events) ? data.events : []);
         state.tasks = rawTasks.map((t, i) => {
           const title = String(t.title || t.subject || "Scuola").trim();
-          const due = String(t.due || t.evtDatetimeBegin || t.date || "2026-12-18").slice(0, 10);
+          const due = String(t.due || t.evtDatetimeBegin || t.date || formatIsoDate(new Date())).slice(0, 10);
           const item = { id: String(t.id || `cv_${i}`), subject: title.replace(/\s*\(Verifica\/Int\.\)\s*$/i, "") || "Scuola", title, topic: String(t.topic || t.notes || "").trim(), type: t.category || "Compito", date: due, day: (new Date(`${due}T12:00:00`).getDay() + 6) % 7, done: Boolean(t.done) };
           item.section = classifyTaskSection(item);
           return item;
@@ -924,10 +1337,21 @@
         state.grid = buildDefaultGrid();
         applyLessonsToSchedule(state.lessons);
         generateAfternoonProposals(state.tasks.filter((t) => classifyTaskSection(t) !== "notes"));
-        saveState(); renderAll(); closeModal("modalSpaggiari");
+        saveState(); renderAll();
+        if (diag) {
+          diag.className = "rounded-xl border border-emerald-500/40 bg-slate-950/80 p-2.5 text-[11px] font-mono text-emerald-200";
+          diag.textContent = `Completato! ${state.tasks.length} compiti/eventi, ${state.lessons.length} lezioni.`;
+        }
+        closeModal("modalSpaggiari");
         document.getElementById("bridgeBadge").textContent = `Bridge: OK (${state.tasks.length}t / ${state.lessons.length}l)`;
         showToast("Sincronizzazione completata.", "success");
-      } catch (e) { showToast(`Errore sync: ${e.message}`, "error"); }
+      } catch (e) {
+        if (diag) {
+          diag.className = "rounded-xl border border-rose-500/40 bg-slate-950/80 p-2.5 text-[11px] font-mono text-rose-200";
+          diag.textContent = `ERRORE: ${e.message}`;
+        }
+        showToast(`Errore sync: ${e.message}`, "error");
+      }
     }
 
     function acceptProposal(id) {
@@ -952,10 +1376,32 @@
     function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
     function openTaskModal() { openModal("modalTask"); }
-    function openSpaggiariModal() { openModal("modalSpaggiari"); }
+    function openSpaggiariModal() {
+      const savedUid = localStorage.getItem("cv_uid");
+      const savedBridge = localStorage.getItem("cv_bridge_url");
+      const uidEl = document.getElementById("cvUidInput");
+      const bridgeEl = document.getElementById("bridgeUrlInput");
+      if (uidEl && savedUid && !uidEl.value) uidEl.value = savedUid;
+      if (bridgeEl && savedBridge) bridgeEl.value = savedBridge;
+      openModal("modalSpaggiari");
+    }
+    function toggleCvPasswordVisibility() {
+      const inp = document.getElementById("cvPassInput");
+      const btn = document.getElementById("toggleCvPassBtn");
+      if (!inp) return;
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      if (btn) btn.textContent = isPass ? "🙈" : "👁️";
+    }
     function openWeatherModal() { openModal("modalWeather"); }
     function openBooksModal() { renderBooksModal(); openModal("modalBooks"); }
-    function openMaintenanceModal() { document.getElementById("accountSummaryText").textContent = `UID: ${localStorage.getItem("cv_uid") || "nessuno"} • Endpoint: ${localStorage.getItem("cv_bridge_url") || "http://localhost:5050"}`; openModal("modalMaintenance"); }
+    function openMaintenanceModal() {
+      const hol = (state.holidays && state.holidays[0]) || DEFAULT_HOLIDAYS[0];
+      document.getElementById("holidayStartInput").value = hol.start;
+      document.getElementById("holidayEndInput").value = hol.end;
+      document.getElementById("accountSummaryText").textContent = `UID: ${localStorage.getItem("cv_uid") || "nessuno"} • Endpoint: ${localStorage.getItem("cv_bridge_url") || "http://localhost:5050"}`;
+      openModal("modalMaintenance");
+    }
     function saveNewTaskAndPropose() {
       const subject = document.getElementById("taskSubject").value;
       const topic = document.getElementById("taskTopic").value.trim() || "Studio";
@@ -969,8 +1415,14 @@
       document.querySelectorAll(".nav-btn").forEach((btn) => btn.className = "nav-btn py-2 rounded-xl flex flex-col items-center gap-0.5 " + (btn.dataset.tab === tab ? "text-sky-300 bg-sky-500/15" : "text-slate-400 hover:text-white"));
     }
     function updateClock() {
+      const now = new Date();
       const el = document.getElementById("liveClockText");
-      if (el) el.textContent = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+      if (el) el.textContent = now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+      const dateEl = document.getElementById("liveDateText");
+      if (dateEl) {
+        const s = now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+        dateEl.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+      }
       checkAlertsNow();
     }
     function renderAll() {
